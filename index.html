@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="verger">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PommeBudget — Mon budget tout doux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root, [data-theme="verger"] {
+      --bg-app: #fff8f0;
+      --bg-pattern: rgba(235, 165, 130, 0.08);
+      --bg-card: #ffffff;
+      --bg-card-soft: #fff2e6;
+      --bg-nav: rgba(255, 250, 244, 0.9);
+      --border: #f0dfd1;
+      --border-strong: #e2c8b3;
+      --text-main: #3e2723;
+      --text-muted: #795c50;
+      --text-soft: #9e8174;
+      --accent: #e05252;
+      --accent-dark: #c03939;
+      --accent-soft: #fde8e8;
+      --leaf: #5fa052;
+      --leaf-dark: #3f7635;
+      --leaf-light: #9ed28a;
+      --leaf-soft: #eaf6e6;
+      --crust: #d99b52;
+      --crust-dark: #b3742d;
+      --crust-light: #f4d3a1;
+      --crust-soft: #fdf3e3;
+      --sky: #85c1d8;
+      --warning-bg: #fff0eb;
+      --warning-border: #e57a5b;
+      --warning-text: #b33a1e;
+      --shadow-cozy: 0 10px 28px -12px rgba(105, 62, 38, 0.16), 0 2px 6px rgba(105, 62, 38, 0.05);
+      --shadow-sm: 0 4px 12px -4px rgba(105, 62, 38, 0.12);
+      --apple-body-1: #ff7b7b;
+      --apple-body-2: #e04545;
+      --apple-body-3: #b82929;
+      --apple-flesh: #fff4df;
+      --apple-flesh-edge: #e9c997;
+      --trunk: #8d6142;
+      --trunk-dark: #6b462d;
+      --grass: #b8dfa3;
+    }
+
+    [data-theme="cannelle"] {
+      --bg-app: #f7ede2;
+      --bg-pattern: rgba(164, 108, 67, 0.08);
+      --bg-card: #fffaf4;
+      --bg-card-soft: #f3e2cf;
+      --bg-nav: rgba(247, 237, 226, 0.92);
+      --border: #e1c7ad;
+      --border-strong: #cfa984;
+      --text-main: #3b2416;
+      --text-muted: #724f38;
+      --text-soft: #967258;
+      --accent: #c4562e;
+      --accent-dark: #9c3d1d;
+      --accent-soft: #f9e4db;
+      --leaf: #6f8f47;
+      --leaf-dark: #4f6b2f;
+      --leaf-light: #a8c27d;
+      --leaf-soft: #edf3e1;
+      --crust: #c7833e;
+      --crust-dark: #965b23;
+      --crust-light: #ecc590;
+      --crust-soft: #f8ebd8;
+      --sky: #d6b89c;
+      --warning-bg: #fae4dc;
+      --warning-border: #c95838;
+      --warning-text: #8f2d14;
+      --shadow-cozy: 0 12px 28px -12px rgba(92, 50, 24, 0.2), 0 2px 6px rgba(92, 50, 24, 0.07);
+      --shadow-sm: 0 4px 12px -4px rgba(92, 50, 24, 0.14);
+      --apple-body-1: #e47a54;
+      --apple-body-2: #c44b27;
+      --apple-body-3: #8e2e16;
+      --apple-flesh: #faecd8;
+      --apple-flesh-edge: #d8af7b;
+      --trunk: #73482c;
+      --trunk-dark: #54321c;
+      --grass: #b3c48a;
+    }
+
+    [data-theme="nuit"] {
+      --bg-app: #1d1b29;
+      --bg-pattern: rgba(255, 224, 178, 0.04);
+      --bg-card: #282538;
+      --bg-card-soft: #332f47;
+      --bg-nav: rgba(29, 27, 41, 0.9);
+      --border: #403a59;
+      --border-strong: #564f75;
+      --text-main: #f7efe8;
+      --text-muted: #c4b8cb;
+      --text-soft: #968aa0;
+      --accent: #f07178;
+      --accent-dark: #d85159;
+      --accent-soft: rgba(240, 113, 120, 0.18);
+      --leaf: #73b87a;
+      --leaf-dark: #4e8c56;
+      --leaf-light: #a2dfa7;
+      --leaf-soft: rgba(115, 184, 122, 0.16);
+      --crust: #e2a459;
+      --crust-dark: #c08036;
+      --crust-light: #f6cd96;
+      --crust-soft: rgba(226, 164, 89, 0.16);
+      --sky: #3c365b;
+      --warning-bg: rgba(235, 108, 86, 0.18);
+      --warning-border: #f08268;
+      --warning-text: #ffbfa8;
+      --shadow-cozy: 0 14px 30px -10px rgba(7, 5, 15, 0.55), 0 2px 8px rgba(7, 5, 15, 0.35);
+      --shadow-sm: 0 4px 12px -4px rgba(7, 5, 15, 0.45);
+      --apple-body-1: #ff8e93;
+      --apple-body-2: #e05a63;
+      --apple-body-3: #a8323e;
+      --apple-flesh: #3b3248;
+      --apple-flesh-edge: #6d5a73;
+      --trunk: #785241;
+      --trunk-dark: #523529;
+      --grass: #456b50;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      background-image:
+        radial-gradient(var(--bg-pattern) 1.5px, transparent 1.5px),
+        radial-gradient(var(--bg-pattern) 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+    .cozy-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 1.5rem;
+      box-shadow: var(--shadow-cozy);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.35s ease;
+    }
+    .cozy-card-interactive:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+    .btn-cozy {
+      border-radius: 1rem;
+      font-weight: 600;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-cozy:hover { transform: translateY(-1px); }
+    .btn-cozy:active { transform: scale(0.95); }
+    .btn-cozy:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .tab-active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px -2px rgba(224, 82, 82, 0.38);
+    }
+    .tab-inactive {
+      color: var(--text-muted);
+      background: transparent;
+    }
+    .tab-inactive:hover {
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(0.6deg); }
+    }
+    @keyframes leafSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(6deg); }
+    }
+    @keyframes applePop {
+      0% { transform: scale(0.86); }
+      45% { transform: scale(1.06); }
+      75% { transform: scale(0.98); }
+      100% { transform: scale(1); }
+    }
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-4px) rotate(-1.2deg); }
+      40% { transform: translateX(4px) rotate(1.2deg); }
+      60% { transform: translateX(-3px) rotate(-0.8deg); }
+      80% { transform: translateX(3px) rotate(0.8deg); }
+    }
+    @keyframes ripeBounce {
+      0% { transform: scale(0); opacity: 0; }
+      65% { transform: scale(1.25); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes waveShift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-80px); }
+    }
+    @keyframes toastIn {
+      0% { transform: translateY(16px) scale(0.94); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @keyframes steamUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      40% { opacity: 0.7; }
+      100% { transform: translateY(-10px) scale(1.1); opacity: 0; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.9); }
+      50% { opacity: 0.95; transform: scale(1.15); }
+    }
+
+    .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
+    .animate-leaf { transform-origin: 120px 58px; animation: leafSway 3.4s ease-in-out infinite; }
+    .animate-apple-pop { animation: applePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .animate-shake { animation: gentleShake 0.45s ease-in-out; }
+    .animate-wave { animation: waveShift 3.6s linear infinite; }
+    .animate-steam-1 { animation: steamUp 2.2s ease-in-out infinite; }
+    .animate-steam-2 { animation: steamUp 2.2s ease-in-out infinite 0.7s; }
+    .ripe-apple { transform-box: fill-box; transform-origin: center; }
+    .ripe-apple-pop { animation: ripeBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    .pie-over-budget {
+      background: var(--warning-bg) !important;
+      border-color: var(--warning-border) !important;
+      box-shadow: 0 10px 26px -12px rgba(229, 122, 91, 0.45) !important;
+    }
+
+    .input-cozy {
+      width: 100%;
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      border-radius: 0.95rem;
+      padding: 0.62rem 0.9rem;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .input-cozy:focus {
+      border-color: var(--accent);
+      background: var(--bg-card);
+      outline: none;
+    }
+    .input-cozy::placeholder { color: var(--text-soft); }
+
+    .modal-backdrop {
+      background: rgba(34, 20, 14, 0.48);
+      backdrop-filter: blur(5px);
+    }
+    [data-theme="nuit"] .modal-backdrop {
+      background: rgba(8, 6, 16, 0.68);
+    }
+
+    .night-stars { display: none; }
+    [data-theme="nuit"] .night-stars { display: block; }
+    .star-dot { animation: twinkle 3s ease-in-out infinite; }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+    .pb-safe-mobile { padding-bottom: 5.5rem; }
+    @media (min-width: 768px) {
+      .pb-safe-mobile { padding-bottom: 2.5rem; }
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="pb-safe-mobile selection:bg-rose-200 selection:text-rose-900">
+
+  <!-- Decorative stars for Night Theme -->
+  <div class="night-stars pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <span class="star-dot absolute top-14 left-[12%] w-1.5 h-1.5 rounded-full bg-amber-200"></span>
+    <span class="star-dot absolute top-28 right-[18%] w-2 h-2 rounded-full bg-amber-100" style="animation-delay:0.8s"></span>
+    <span class="star-dot absolute top-64 left-[6%] w-1.5 h-1.5 rounded-full bg-rose-200" style="animation-delay:1.4s"></span>
+    <span class="star-dot absolute bottom-32 right-[10%] w-1.5 h-1.5 rounded-full bg-amber-200" style="animation-delay:0.5s"></span>
+    <span class="star-dot absolute bottom-52 left-[22%] w-1 h-1 rounded-full bg-amber-100" style="animation-delay:2.1s"></span>
+    <span class="star-dot absolute top-44 left-[48%] w-1 h-1 rounded-full bg-amber-100" style="animation-delay:1.9s"></span>
+  </div>
+
+  <!-- Confetti / Sparkle canvas overlay -->
+  <canvas id="fx-canvas" class="pointer-events-none fixed inset-0 z-50" aria-hidden="true"></canvas>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b" style="background: var(--bg-nav); border-color: var(--border); backdrop-filter: blur(12px);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button id="brand-btn" type="button" class="flex items-center gap-2.5 text-left group btn-cozy px-1 py-1" aria-label="Retour au verger">
+        <span class="w-10 h-10 rounded-2xl flex items-center justify-center shadow-sm transition-transform group-hover:rotate-6" style="background: var(--accent-soft);">
+          <svg viewBox="0 0 40 40" class="w-7 h-7" aria-hidden="true">
+            <path d="M20 11 C20 7, 22 5, 25 4" stroke="var(--trunk)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <path d="M21 8 C26 4, 31 6, 31 9 C28 12, 23 11, 21 8 Z" fill="var(--leaf)"/>
+            <path d="M20 13 C15 9, 8 13, 8 21 C8 29, 13 35, 17 35 C19 35, 19.5 34, 20 34 C20.5 34, 21 35, 23 35 C27 35, 32 29, 32 21 C32 13, 25 9, 20 13 Z" fill="var(--accent)"/>
+            <ellipse cx="14.5" cy="18" rx="2.3" ry="4" transform="rotate(-18 14.5 18)" fill="rgba(255,255,255,0.42)"/>
+          </svg>
+        </span>
+        <div>
+          <div id="app-title-header" class="font-display font-bold text-lg leading-tight tracking-tight" style="color: var(--text-main);">PommeBudget</div>
+          <div id="user-greeting-header" class="text-[11px] font-medium leading-none mt-0.5" style="color: var(--text-muted);">Bienvenue dans votre verger</div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1 p-1 rounded-2xl border" style="background: var(--bg-card-soft); border-color: var(--border);" aria-label="Navigation principale">
+        <button type="button" data-nav="verger" class="nav-tab btn-cozy px-4 py-1.5 text-sm flex items-center gap-2 tab-active">
+          <span>🍎</span> Verger
+        </button>
+        <button type="button" data-nav="transactions" class="nav-tab btn-cozy px-4 py-1.5 text-sm flex items-center gap-2 tab-inactive">
+          <span>🧾</span> Transactions
+        </button>
+        <button type="button" data-nav="parametres" class="nav-tab btn-cozy px-4 py-1.5 text-sm flex items-center gap-2 tab-inactive">
+          <span>⚙️</span> Paramètres
+        </button>
+      </nav>
+
+      <!-- Right Controls: Sync status + Currency + Auth/Sound -->
+      <div class="flex items-center gap-2">
+        <button id="currency-quick-btn" type="button" class="btn-cozy px-2.5 py-1.5 text-xs sm:text-sm font-semibold border flex items-center gap-1.5" style="background: var(--bg-card); border-color: var(--border); color: var(--text-main);" title="Changer la devise">
+          <span id="currency-quick-flag">🇩🇿</span>
+          <span id="currency-quick-code">DZD</span>
+        </button>
+
+        <button id="sound-quick-btn" type="button" class="btn-cozy w-9 h-9 rounded-xl border flex items-center justify-center text-base" style="background: var(--bg-card); border-color: var(--border); color: var(--text-main);" aria-label="Activer ou couper les sons" title="Sons">
+          🔔
+        </button>
+
+        <button id="auth-quick-btn" type="button" class="btn-cozy px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm border flex items-center gap-1.5" style="background: var(--bg-card); border-color: var(--border); color: var(--text-main);" title="Compte & sauvegarde cloud">
+          <span id="sync-dot" class="w-2 h-2 rounded-full inline-block flex-shrink-0" style="background: var(--leaf);"></span>
+          <span id="auth-btn-label" class="hidden sm:inline max-w-[110px] truncate">Invité local</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 space-y-6">
+
+    <!-- ======================= VUE VERGER ======================= -->
+    <section id="view-verger" class="space-y-8">
+
+      <!-- HERO: LA GRANDE POMME -->
+      <div class="cozy-card p-5 sm:p-8 relative overflow-hidden">
+        <!-- Soft decorative corner circles -->
+        <div class="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full opacity-25" style="background: var(--crust-light);"></div>
+        <div class="pointer-events-none absolute -bottom-14 -left-10 w-40 h-40 rounded-full opacity-20" style="background: var(--leaf-light);"></div>
+
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <!-- Left: Big Apple Interactive SVG -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+              <div id="big-apple-wrapper" class="w-full h-full animate-float cursor-pointer select-none" role="button" tabindex="0" aria-label="Grande pomme du salaire mensuel. Cliquer pour modifier le salaire." title="Cliquer pour ajuster le salaire">
+                <svg id="big-apple-svg" viewBox="0 0 260 260" class="w-full h-full overflow-visible drop-shadow-lg">
+                  <defs>
+                    <linearGradient id="appleShellGrad" x1="20%" y1="10%" x2="85%" y2="95%">
+                      <stop offset="0%" style="stop-color: var(--apple-body-1);" />
+                      <stop offset="55%" style="stop-color: var(--apple-body-2);" />
+                      <stop offset="100%" style="stop-color: var(--apple-body-3);" />
+                    </linearGradient>
+                    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color: var(--leaf-light);" />
+                      <stop offset="100%" style="stop-color: var(--leaf);" />
+                    </linearGradient>
+                    <!-- Main organic apple silhouette -->
+                    <clipPath id="bigAppleClip">
+                      <path d="M130 68 C108 50, 56 58, 46 118 C36 178, 72 232, 107 235 C120 236, 125 227, 130 227 C135 227, 140 236, 153 235 C188 232, 224 178, 214 118 C204 58, 152 50, 130 68 Z" />
+                    </clipPath>
+                    <!-- Dynamic bite-out mask -->
+                    <mask id="appleBiteMask">
+                      <rect x="0" y="0" width="260" height="260" fill="white" />
+                      <g id="apple-bites-group" fill="black"></g>
+                    </mask>
+                  </defs>
+
+                  <!-- Ground shadow -->
+                  <ellipse cx="130" cy="242" rx="64" ry="10" fill="rgba(80,45,25,0.14)" />
+
+                  <!-- Stem -->
+                  <path d="M128 70 C125 46, 131 30, 142 20" stroke="var(--trunk)" stroke-width="10" stroke-linecap="round" fill="none" />
+                  <path d="M128 70 C125 46, 131 30, 142 20" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round" fill="none" />
+
+                  <!-- Leaf -->
+                  <g class="animate-leaf">
+                    <path d="M132 48 C154 22, 186 24, 198 44 C180 62, 150 64, 132 48 Z" fill="url(#leafGrad)" stroke="var(--leaf-dark)" stroke-width="2" />
+                    <path d="M135 48 C155 42, 174 41, 190 44" stroke="var(--leaf-dark)" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.55" />
+                  </g>
+
+                  <!-- Cream apple flesh base (visible behind liquid level & bites) -->
+                  <path d="M130 68 C108 50, 56 58, 46 118 C36 178, 72 232, 107 235 C120 236, 125 227, 130 227 C135 227, 140 236, 153 235 C188 232, 224 178, 214 118 C204 58, 152 50, 130 68 Z"
+                    fill="var(--apple-flesh)" stroke="var(--apple-flesh-edge)" stroke-width="4" mask="url(#appleBiteMask)" />
+
+                  <!-- Cute faint apple seeds on the core -->
+                  <g clip-path="url(#bigAppleClip)" opacity="0.22">
+                    <ellipse cx="120" cy="154" rx="4" ry="7" transform="rotate(-18 120 154)" fill="var(--trunk-dark)" />
+                    <ellipse cx="140" cy="154" rx="4" ry="7" transform="rotate(18 140 154)" fill="var(--trunk-dark)" />
+                  </g>
+
+                  <!-- Dynamic filled apple body (liquid wave gauge) -->
+                  <g clip-path="url(#bigAppleClip)" mask="url(#appleBiteMask)">
+                    <g id="apple-fill-level" style="transition: transform 0.75s cubic-bezier(0.34, 1.32, 0.64, 1);">
+                      <path class="animate-wave" d="M-40 12 C0 0, 40 24, 80 12 C120 0, 160 24, 200 12 C240 0, 280 24, 320 12 C360 0, 400 24, 440 12 L440 300 L-40 300 Z"
+                        fill="url(#appleShellGrad)" />
+                    </g>
+                  </g>
+
+                  <!-- Glossy highlight on left cheek -->
+                  <path d="M74 102 C67 120, 66 138, 72 152" stroke="rgba(255,255,255,0.45)" stroke-width="9" stroke-linecap="round" fill="none" mask="url(#appleBiteMask)" />
+                  <circle cx="80" cy="88" r="5" fill="rgba(255,255,255,0.48)" mask="url(#appleBiteMask)" />
+
+                  <!-- Cute subtle cozy face -->
+                  <g id="apple-face" transform="translate(0, 4)">
+                    <ellipse cx="96" cy="156" rx="9" ry="5.5" fill="rgba(255, 180, 180, 0.55)" />
+                    <ellipse cx="164" cy="156" rx="9" ry="5.5" fill="rgba(255, 180, 180, 0.55)" />
+                    <!-- Eyes & smile rendered dynamically based on health -->
+                    <g id="apple-expression"></g>
+                  </g>
+                </svg>
+              </div>
+              <!-- Floating % pill -->
+              <div id="apple-percent-pill" class="absolute -bottom-1 right-2 sm:right-4 px-3.5 py-1.5 rounded-full font-display font-bold text-sm shadow-md border tabular-nums" style="background: var(--bg-card); border-color: var(--border); color: var(--accent);">
+                65% intacte
+              </div>
+            </div>
+            <p class="mt-3 text-xs font-medium" style="color: var(--text-soft);">Touchez la pomme pour ajuster votre salaire</p>
+          </div>
+
+          <!-- Right: Remaining Balance + Summary KPIs + Quick Actions -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-3">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold" style="background: var(--leaf-soft); color: var(--leaf-dark);">
+                  <span>🌱</span> <span id="hero-month-label">Budget du mois</span>
+                </div>
+                <button id="edit-salary-btn" type="button" class="btn-cozy px-3.5 py-1.5 text-xs sm:text-sm border flex items-center gap-1.5 flex-shrink-0" style="background: var(--bg-card-soft); border-color: var(--border); color: var(--text-main);">
+                  <span>✏️</span> Modifier salaire
+                </button>
+              </div>
+              <div>
+                <h1 class="font-display text-xl sm:text-2xl font-semibold" style="color: var(--text-muted);">Disponible dans votre Grande Pomme</h1>
+                <div id="remaining-amount" class="font-display text-4xl sm:text-5xl font-bold tracking-tight mt-1 tabular-nums" style="color: var(--text-main);">0 DA</div>
+                <p id="remaining-subline" class="text-sm mt-1.5" style="color: var(--text-muted);">Tout est équilibré dans votre verger ✨</p>
+              </div>
+            </div>
+
+            <!-- 3 Mini KPI Tiles -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="rounded-2xl p-3.5 border" style="background: var(--bg-card-soft); border-color: var(--border);">
+                <div class="text-xs font-medium flex items-center gap-1.5" style="color: var(--text-muted);"><span>🍎</span> Salaire de base</div>
+                <div id="kpi-salary" class="font-display text-lg font-bold mt-1 tabular-nums" style="color: var(--text-main);">0</div>
+              </div>
+              <div class="rounded-2xl p-3.5 border" style="background: var(--crust-soft); border-color: var(--border);">
+                <div class="text-xs font-medium flex items-center gap-1.5" style="color: var(--text-muted);"><span>🥧</span> Dépensé (tartes)</div>
+                <div id="kpi-spent" class="font-display text-lg font-bold mt-1 tabular-nums" style="color: var(--crust-dark);">0</div>
+              </div>
+              <div class="rounded-2xl p-3.5 border" style="background: var(--leaf-soft); border-color: var(--border);">
+                <div class="text-xs font-medium flex items-center gap-1.5" style="color: var(--text-muted);"><span>🌳</span> Épargné (verger)</div>
+                <div id="kpi-saved" class="font-display text-lg font-bold mt-1 tabular-nums" style="color: var(--leaf-dark);">0</div>
+              </div>
+            </div>
+
+            <!-- Quick progress strip -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs font-medium" style="color: var(--text-muted);">
+                <span>Répartition de la Grande Pomme</span>
+                <span id="hero-ratio-text" class="tabular-nums">0% dépensé • 0% épargné</span>
+              </div>
+              <div class="h-3.5 w-full rounded-full overflow-hidden flex border" style="background: var(--bg-card-soft); border-color: var(--border);">
+                <div id="bar-spent" class="h-full transition-all duration-500" style="width: 0%; background: var(--crust);"></div>
+                <div id="bar-saved" class="h-full transition-all duration-500" style="width: 0%; background: var(--leaf);"></div>
+              </div>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button id="quick-expense-btn" type="button" class="btn-cozy px-4 py-2.5 text-sm text-white shadow-sm flex items-center gap-2" style="background: var(--accent);">
+                <span class="font-bold text-lg leading-none">+</span> Ajouter une dépense
+              </button>
+              <button id="quick-saving-btn" type="button" class="btn-cozy px-4 py-2.5 text-sm text-white shadow-sm flex items-center gap-2" style="background: var(--leaf);">
+                <span>🌳</span> Alimenter un pommier
+              </button>
+              <button id="goto-history-btn" type="button" class="btn-cozy px-4 py-2.5 text-sm border flex items-center gap-2" style="background: var(--bg-card); border-color: var(--border); color: var(--text-main);">
+                <span>🧾</span> Voir l'historique
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION: PETITES TARTES AUX POMMES (Catégories) -->
+      <section class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 class="font-display text-2xl font-bold flex items-center gap-2" style="color: var(--text-main);">
+              <span>🥧</span> Mes petites tartes aux pommes
+            </h2>
+            <p class="text-sm mt-0.5" style="color: var(--text-muted);">Chaque tarte suit une catégorie de dépenses. Cliquez sur + ou − pour ajuster vite.</p>
+          </div>
+          <button id="add-category-btn" type="button" class="btn-cozy px-4 py-2 text-sm border flex items-center gap-1.5" style="background: var(--bg-card); border-color: var(--border); color: var(--text-main);">
+            <span>＋</span> Nouvelle tarte
+          </button>
+        </div>
+
+        <div id="categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- SECTION: VERGER DE POMMIERS (Épargne) -->
+      <section class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 class="font-display text-2xl font-bold flex items-center gap-2" style="color: var(--text-main);">
+              <span>🌳</span> Mon verger d'épargne
+            </h2>
+            <p class="text-sm mt-0.5" style="color: var(--text-muted);">Versez depuis votre salaire restant pour faire mûrir les pommes sur chaque arbre.</p>
+          </div>
+          <button id="add-goal-btn" type="button" class="btn-cozy px-4 py-2 text-sm border flex items-center gap-1.5" style="background: var(--bg-card); border-color: var(--border); color: var(--text-main);">
+            <span>🌱</span> Planter un pommier
+          </button>
+        </div>
+
+        <div id="goals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+    </section>
+
+    <!-- ======================= VUE TRANSACTIONS ======================= -->
+    <section id="view-transactions" class="hidden space-y-5">
+      <div class="cozy-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="font-display text-2xl font-bold flex items-center gap-2"><span>🧾</span> Historique du verger</h1>
+            <p class="text-sm mt-0.5" style="color: var(--text-muted);">Chaque grignotage, remboursement et récolte d'épargne recalculé en temps réel.</p>
+          </div>
+          <button id="tx-add-btn" type="button" class="btn-cozy px-4 py-2 text-sm text-white flex items-center gap-1.5" style="background: var(--accent);">
+            <span>➕</span> Nouvelle entrée
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="tx-search" type="search" class="input-cozy" placeholder="Rechercher un libellé, une tarte..." />
+          <select id="tx-filter-type" class="input-cozy">
+            <option value="all">Tous les mouvements</option>
+            <option value="expense">Dépenses (tartes)</option>
+            <option value="refund">Remboursements / corrections</option>
+            <option value="saving">Versements d'épargne</option>
+            <option value="saving_withdraw">Retraits d'épargne</option>
+          </select>
+          <select id="tx-filter-target" class="input-cozy">
+            <option value="all">Toutes catégories & pommiers</option>
+          </select>
+        </div>
+
+        <!-- Summary bar -->
+        <div id="tx-summary-bar" class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl text-sm border" style="background: var(--bg-card-soft); border-color: var(--border); color: var(--text-muted);"></div>
+
+        <!-- List -->
+        <div id="tx-list" class="divide-y" style="border-color: var(--border);"></div>
+      </div>
+    </section>
+
+    <!-- ======================= VUE PARAMÈTRES ======================= -->
+    <section id="view-parametres" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+        <!-- Personnalisation -->
+        <div class="cozy-card p-5 sm:p-6 space-y-4">
+          <h2 class="font-display text-xl font-bold flex items-center gap-2"><span>🎨</span> Personnalisation</h2>
+          <div class="space-y-3">
+            <div>
+              <label for="setting-app-name" class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">Nom affiché de l'application</label>
+              <input id="setting-app-name" type="text" maxlength="32" class="input-cozy" placeholder="PommeBudget" />
+            </div>
+            <div>
+              <label for="setting-user-name" class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">Votre prénom ou pseudo</label>
+              <input id="setting-user-name" type="text" maxlength="32" class="input-cozy" placeholder="ex. : Amine, Sara, Maya..." />
+            </div>
+            <div>
+              <label for="setting-month-label" class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">Libellé de la période</label>
+              <input id="setting-month-label" type="text" maxlength="32" class="input-cozy" placeholder="Décembre 2026" />
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <div class="text-xs font-semibold mb-2" style="color: var(--text-muted);">Thème visuel cozy</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" data-theme-choice="verger" class="theme-card btn-cozy p-3 rounded-2xl border-2 text-left space-y-1.5" style="background: #fff8f0; border-color: #f0dfd1; color: #3e2723;">
+                <div class="flex gap-1">
+                  <span class="w-4 h-4 rounded-full" style="background:#e05252"></span>
+                  <span class="w-4 h-4 rounded-full" style="background:#5fa052"></span>
+                  <span class="w-4 h-4 rounded-full" style="background:#d99b52"></span>
+                </div>
+                <div class="text-xs font-bold">Verger Pastel</div>
+              </button>
+              <button type="button" data-theme-choice="cannelle" class="theme-card btn-cozy p-3 rounded-2xl border-2 text-left space-y-1.5" style="background: #f7ede2; border-color: #e1c7ad; color: #3b2416;">
+                <div class="flex gap-1">
+                  <span class="w-4 h-4 rounded-full" style="background:#c4562e"></span>
+                  <span class="w-4 h-4 rounded-full" style="background:#6f8f47"></span>
+                  <span class="w-4 h-4 rounded-full" style="background:#c7833e"></span>
+                </div>
+                <div class="text-xs font-bold">Cannelle Doux</div>
+              </button>
+              <button type="button" data-theme-choice="nuit" class="theme-card btn-cozy p-3 rounded-2xl border-2 text-left space-y-1.5" style="background: #1d1b29; border-color: #564f75; color: #f7efe8;">
+                <div class="flex gap-1">
+                  <span class="w-4 h-4 rounded-full" style="background:#f07178"></span>
+                  <span class="w-4 h-4 rounded-full" style="background:#73b87a"></span>
+                  <span class="w-4 h-4 rounded-full" style="background:#e2a459"></span>
+                </div>
+                <div class="text-xs font-bold">Nuit Étoilée</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t flex items-center justify-between gap-3" style="border-color: var(--border);">
+            <div>
+              <div class="text-sm font-semibold">Effets sonores discrets</div>
+              <div class="text-xs" style="color: var(--text-muted);">Sons doux synthétisés pour clics, ajouts, récoltes et alertes.</div>
+            </div>
+            <button id="setting-sound-toggle" type="button" class="btn-cozy relative w-14 h-8 rounded-full p-1 transition-colors flex-shrink-0" aria-pressed="true" style="background: var(--leaf);">
+              <span id="setting-sound-knob" class="block w-6 h-6 rounded-full bg-white shadow transition-transform translate-x-6"></span>
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-test-sound="click" class="btn-cozy px-3 py-1.5 text-xs border" style="background: var(--bg-card-soft); border-color: var(--border);">Tester clic</button>
+            <button type="button" data-test-sound="add" class="btn-cozy px-3 py-1.5 text-xs border" style="background: var(--bg-card-soft); border-color: var(--border);">Tester dépense</button>
+            <button type="button" data-test-sound="save" class="btn-cozy px-3 py-1.5 text-xs border" style="background: var(--bg-card-soft); border-color: var(--border);">Tester récolte</button>
+            <button type="button" data-test-sound="alert" class="btn-cozy px-3 py-1.5 text-xs border" style="background: var(--bg-card-soft); border-color: var(--border);">Tester alerte</button>
+          </div>
+        </div>
+
+        <!-- Devises mondiales -->
+        <div class="cozy-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display text-xl font-bold flex items-center gap-2"><span>🌍</span> Devise mondiale</h2>
+            <span id="current-currency-badge" class="text-xs font-bold px-2.5 py-1 rounded-full" style="background: var(--crust-soft); color: var(--crust-dark);">DZD</span>
+          </div>
+          <p class="text-sm" style="color: var(--text-muted);">Choisissez parmi plus de 100 devises mondiales avec formatage local automatique des nombres et décimales.</p>
+          <button id="open-currency-modal-settings" type="button" class="btn-cozy w-full py-3 px-4 border flex items-center justify-between" style="background: var(--bg-card-soft); border-color: var(--border); color: var(--text-main);">
+            <span id="settings-currency-display" class="font-semibold flex items-center gap-2">🇩🇿 Dinar algérien (DZD)</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--bg-card);">Changer</span>
+          </button>
+          <div id="currency-preview-box" class="rounded-2xl p-3.5 text-xs border" style="background: var(--bg-card-soft); border-color: var(--border); color: var(--text-muted);">
+            Aperçu du format : <strong id="currency-format-preview" style="color: var(--text-main);">120 000 DA</strong>
+          </div>
+
+          <!-- Cloud & Auth Google -->
+          <div class="pt-3 border-t space-y-3" style="border-color: var(--border);">
+            <h2 class="font-display text-xl font-bold flex items-center gap-2"><span>☁️</span> Compte Google & sauvegarde cloud</h2>
+            <div id="auth-status-card" class="rounded-2xl p-4 border space-y-3" style="background: var(--bg-card-soft); border-color: var(--border);">
+              <div class="flex items-center gap-3">
+                <div id="auth-avatar" class="w-11 h-11 rounded-full flex items-center justify-center text-lg font-bold flex-shrink-0" style="background: var(--bg-card); color: var(--accent); border: 1.5px solid var(--border);">🍏</div>
+                <div class="min-w-0 flex-1">
+                  <div id="auth-card-title" class="font-semibold text-sm truncate">Mode invité (local)</div>
+                  <div id="auth-card-sub" class="text-xs" style="color: var(--text-muted);">Sauvegardé automatiquement sur cet appareil</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="google-connect-btn" type="button" class="btn-cozy px-4 py-2 text-sm border flex items-center gap-2 shadow-sm" style="background: var(--bg-card); border-color: var(--border); color: var(--text-main);">
+                  <svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true">
+                    <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-.9 2.4-2 3.1l3.2 2.5c1.9-1.7 3-4.3 3-7.3 0-.7-.1-1.4-.2-2.1H12z"/>
+                    <path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1l-3.3 2.5C4.7 19.7 8.1 22 12 22z"/>
+                    <path fill="#4A90E2" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2L3.1 7.5C2.4 8.9 2 10.4 2 12s.4 3.1 1.1 4.5L6.4 14z"/>
+                    <path fill="#FBBC05" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9C16.9 2.9 14.7 2 12 2 8.1 2 4.7 4.3 3.1 7.5L6.4 10c.8-2.3 3-4.1 5.6-4.1z"/>
+                  </svg>
+                  <span id="google-connect-label">Continuer avec Google</span>
+                </button>
+                <button id="google-logout-btn" type="button" class="btn-cozy hidden px-3.5 py-2 text-sm border" style="background: var(--bg-card); border-color: var(--border); color: var(--text-muted);">
+                  Se déconnecter
+                </button>
+              </div>
+              <div id="sync-meta-line" class="text-[11px] flex items-center gap-1.5" style="color: var(--text-soft);">
+                <span class="w-2 h-2 rounded-full" style="background: var(--leaf);"></span>
+                <span id="sync-meta-text">Dernière sauvegarde : à l'instant</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Export / Import / Reset -->
+          <div class="pt-3 border-t space-y-3" style="border-color: var(--border);">
+            <h3 class="font-display text-lg font-bold flex items-center gap-2"><span>💾</span> Sauvegarde & données</h3>
+            <div class="flex flex-wrap gap-2">
+              <button id="export-json-btn" type="button" class="btn-cozy px-4 py-2 text-sm border flex items-center gap-1.5" style="background: var(--bg-card-soft); border-color: var(--border);">
+                <span>⬇️</span> Exporter JSON
+              </button>
+              <label class="btn-cozy px-4 py-2 text-sm border flex items-center gap-1.5 cursor-pointer" style="background: var(--bg-card-soft); border-color: var(--border);">
+                <span>⬆️</span> Importer JSON
+                <input id="import-json-input" type="file" accept="application/json,.json" class="sr-only" />
+              </label>
+              <button id="reset-demo-btn" type="button" class="btn-cozy px-4 py-2 text-sm border flex items-center gap-1.5" style="background: var(--accent-soft); border-color: var(--warning-border); color: var(--warning-text);">
+                <span>🔄</span> Réinitialiser
+              </button>
+            </div>
+            <p class="text-[11px]" style="color: var(--text-soft);">
+              Les exports JSON incluent votre salaire, vos tartes, vos pommiers, l'historique et vos préférences (validés avant import).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 border-t px-3 py-2 flex items-center justify-around" style="background: var(--bg-nav); border-color: var(--border); backdrop-filter: blur(12px);" aria-label="Navigation mobile">
+    <button type="button" data-nav="verger" class="nav-tab-mobile btn-cozy flex-1 mx-1 py-2 text-xs font-semibold flex flex-col items-center gap-0.5 tab-active">
+      <span class="text-base leading-none">🍎</span><span>Verger</span>
+    </button>
+    <button type="button" data-nav="transactions" class="nav-tab-mobile btn-cozy flex-1 mx-1 py-2 text-xs font-semibold flex flex-col items-center gap-0.5 tab-inactive">
+      <span class="text-base leading-none">🧾</span><span>Transactions</span>
+    </button>
+    <button type="button" data-nav="parametres" class="nav-tab-mobile btn-cozy flex-1 mx-1 py-2 text-xs font-semibold flex flex-col items-center gap-0.5 tab-inactive">
+      <span class="text-base leading-none">⚙️</span><span>Paramètres</span>
+    </button>
+  </nav>
+
+  <!-- In-page Modal Container -->
+  <div id="modal-root" class="fixed inset-0 z-40 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modal-card" class="cozy-card w-full max-w-md max-h-[90vh] overflow-y-auto p-5 sm:p-6 relative animate-apple-pop">
+      <button id="modal-close-btn" type="button" class="btn-cozy absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background: var(--bg-card-soft); color: var(--text-muted);" aria-label="Fermer">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-root" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none px-4 w-full max-w-sm"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------- WORLD CURRENCIES (ISO 4217 + informative rates vs USD) ---------------- */
+      const CURRENCIES = [
+        { code: 'DZD', name: 'Dinar algérien', symbol: 'DA', flag: '🇩🇿', rate: 134.5, decimals: 0 },
+        { code: 'EUR', name: 'Euro', symbol: '€', flag: '🇪🇺', rate: 0.92, decimals: 2 },
+        { code: 'USD', name: 'Dollar américain', symbol: '$', flag: '🇺🇸', rate: 1.0, decimals: 2 },
+        { code: 'GBP', name: 'Livre sterling', symbol: '£', flag: '🇬🇧', rate: 0.79, decimals: 2 },
+        { code: 'CAD', name: 'Dollar canadien', symbol: 'CA$', flag: '🇨🇦', rate: 1.38, decimals: 2 },
+        { code: 'MAD', name: 'Dirham marocain', symbol: 'MAD', flag: '🇲🇦', rate: 10.0, decimals: 2 },
+        { code: 'TND', name: 'Dinar tunisien', symbol: 'DT', flag: '🇹🇳', rate: 3.12, decimals: 2 },
+        { code: 'CHF', name: 'Franc suisse', symbol: 'CHF', flag: '🇨🇭', rate: 0.88, decimals: 2 },
+        { code: 'JPY', name: 'Yen japonais', symbol: '¥', flag: '🇯🇵', rate: 152.0, decimals: 0 },
+        { code: 'CNY', name: 'Yuan chinois', symbol: '¥', flag: '🇨🇳', rate: 7.24, decimals: 2 },
+        { code: 'AUD', name: 'Dollar australien', symbol: 'A$', flag: '🇦🇺', rate: 1.53, decimals: 2 },
+        { code: 'NZD', name: 'Dollar néo-zélandais', symbol: 'NZ$', flag: '🇳🇿', rate: 1.66, decimals: 2 },
+        { code: 'SAR', name: 'Riyal saoudien', symbol: 'SAR', flag: '🇸🇦', rate: 3.75, decimals: 2 },
+        { code: 'AED', name: 'Dirham émirati', symbol: 'AED', flag: '🇦🇪', rate: 3.67, decimals: 2 },
+        { code: 'QAR', name: 'Riyal qatari', symbol: 'QAR', flag: '🇶🇦', rate: 3.64, decimals: 2 },
+        { code: 'KWD', name: 'Dinar koweïtien', symbol: 'KD', flag: '🇰🇼', rate: 0.31, decimals: 3 },
+        { code: 'BHD', name: 'Dinar bahreïni', symbol: 'BD', flag: '🇧🇭', rate: 0.38, decimals: 3 },
+        { code: 'OMR', name: 'Rial omanais', symbol: 'OMR', flag: '🇴🇲', rate: 0.38, decimals: 3 },
+        { code: 'EGP', name: 'Livre égyptienne', symbol: 'E£', flag: '🇪🇬', rate: 48.5, decimals: 2 },
+        { code: 'JOD', name: 'Dinar jordanien', symbol: 'JD', flag: '🇯🇴', rate: 0.71, decimals: 2 },
+        { code: 'TRY', name: 'Livre turque', symbol: '₺', flag: '🇹🇷', rate: 34.2, decimals: 2 },
+        { code: 'BRL', name: 'Réal brésilien', symbol: 'R$', flag: '🇧🇷', rate: 5.75, decimals: 2 },
+        { code: 'MXN', name: 'Peso mexicain', symbol: 'MX$', flag: '🇲🇽', rate: 20.1, decimals: 2 },
+        { code: 'ARS', name: 'Peso argentin', symbol: 'AR$', flag: '🇦🇷', rate: 990, decimals: 0 },
+        { code: 'CLP', name: 'Peso chilien', symbol: 'CL$', flag: '🇨🇱', rate: 950, decimals: 0 },
+        { code: 'COP', name: 'Peso colombien', symbol: 'CO$', flag: '🇨🇴', rate: 4250, decimals: 0 },
+        { code: 'PEN', name: 'Sol péruvien', symbol: 'S/', flag: '🇵🇪', rate: 3.76, decimals: 2 },
+        { code: 'UYU', name: 'Peso uruguayen', symbol: '$U', flag: '🇺🇾', rate: 41.5, decimals: 2 },
+        { code: 'ZAR', name: 'Rand sud-africain', symbol: 'R', flag: '🇿🇦', rate: 17.8, decimals: 2 },
+        { code: 'NGN', name: 'Naira nigérian', symbol: '₦', flag: '🇳🇬', rate: 1620, decimals: 0 },
+        { code: 'XOF', name: 'Franc CFA (BCEAO)', symbol: 'FCFA', flag: '🇸🇳', rate: 604, decimals: 0 },
+        { code: 'XAF', name: 'Franc CFA (BEAC)', symbol: 'FCFA', flag: '🇨🇲', rate: 604, decimals: 0 },
+        { code: 'KES', name: 'Shilling kényan', symbol: 'KSh', flag: '🇰🇪', rate: 129, decimals: 0 },
+        { code: 'GHS', name: 'Cedi ghanéen', symbol: 'GH₵', flag: '🇬🇭', rate: 16.0, decimals: 2 },
+        { code: 'ETB', name: 'Birr éthiopien', symbol: 'Br', flag: '🇪🇹', rate: 120, decimals: 2 },
+        { code: 'MGA', name: 'Ariary malgache', symbol: 'Ar', flag: '🇲🇬', rate: 4600, decimals: 0 },
+        { code: 'MUR', name: 'Roupie mauricienne', symbol: 'Rs', flag: '🇲🇺', rate: 46.2, decimals: 2 },
+        { code: 'INR', name: 'Roupie indienne', symbol: '₹', flag: '🇮🇳', rate: 84.1, decimals: 2 },
+        { code: 'PKR', name: 'Roupie pakistanaise', symbol: 'Rs', flag: '🇵🇰', rate: 278, decimals: 0 },
+        { code: 'BDT', name: 'Taka bangladais', symbol: '৳', flag: '🇧🇩', rate: 119.5, decimals: 0 },
+        { code: 'LKR', name: 'Roupie sri-lankaise', symbol: 'Rs', flag: '🇱🇰', rate: 294, decimals: 0 },
+        { code: 'IDR', name: 'Roupie indonésienne', symbol: 'Rp', flag: '🇮🇩', rate: 15700, decimals: 0 },
+        { code: 'MYR', name: 'Ringgit malaisien', symbol: 'RM', flag: '🇲🇾', rate: 4.38, decimals: 2 },
+        { code: 'SGD', name: 'Dollar singapourien', symbol: 'S$', flag: '🇸🇬', rate: 1.32, decimals: 2 },
+        { code: 'THB', name: 'Baht thaïlandais', symbol: '฿', flag: '🇹🇭', rate: 33.8, decimals: 2 },
+        { code: 'VND', name: 'Dong vietnamien', symbol: '₫', flag: '🇻🇳', rate: 25300, decimals: 0 },
+        { code: 'PHP', name: 'Peso philippin', symbol: '₱', flag: '🇵🇭', rate: 58.2, decimals: 2 },
+        { code: 'KRW', name: 'Won sud-coréen', symbol: '₩', flag: '🇰🇷', rate: 1380, decimals: 0 },
+        { code: 'TWD', name: 'Dollar taïwanais', symbol: 'NT$', flag: '🇹🇼', rate: 32.1, decimals: 0 },
+        { code: 'HKD', name: 'Dollar hongkongais', symbol: 'HK$', flag: '🇭🇰', rate: 7.77, decimals: 2 },
+        { code: 'SEK', name: 'Couronne suédoise', symbol: 'kr', flag: '🇸🇪', rate: 10.6, decimals: 2 },
+        { code: 'NOK', name: 'Couronne norvégienne', symbol: 'kr', flag: '🇳🇴', rate: 11.0, decimals: 2 },
+        { code: 'DKK', name: 'Couronne danoise', symbol: 'kr', flag: '🇩🇰', rate: 6.87, decimals: 2 },
+        { code: 'PLN', name: 'Zloty polonais', symbol: 'zł', flag: '🇵🇱', rate: 4.02, decimals: 2 },
+        { code: 'CZK', name: 'Couronne tchèque', symbol: 'Kč', flag: '🇨🇿', rate: 23.3, decimals: 2 },
+        { code: 'HUF', name: 'Forint hongrois', symbol: 'Ft', flag: '🇭🇺', rate: 374, decimals: 0 },
+        { code: 'RON', name: 'Leu roumain', symbol: 'lei', flag: '🇷🇴', rate: 4.58, decimals: 2 },
+        { code: 'BGN', name: 'Lev bulgare', symbol: 'лв', flag: '🇧🇬', rate: 1.80, decimals: 2 },
+        { code: 'UAH', name: 'Hryvnia ukrainienne', symbol: '₴', flag: '🇺🇦', rate: 41.3, decimals: 2 },
+        { code: 'RUB', name: 'Rouble russe', symbol: '₽', flag: '🇷🇺', rate: 97.5, decimals: 2 },
+        { code: 'ISK', name: 'Couronne islandaise', symbol: 'kr', flag: '🇮🇸', rate: 137, decimals: 0 },
+        { code: 'ILS', name: 'Shekel israélien', symbol: '₪', flag: '🇮🇱', rate: 3.74, decimals: 2 },
+        { code: 'ALL', name: 'Lek albanais', symbol: 'L', flag: '🇦🇱', rate: 92, decimals: 0 },
+        { code: 'RSD', name: 'Dinar serbe', symbol: 'din', flag: '🇷🇸', rate: 108, decimals: 0 },
+        { code: 'GEL', name: 'Lari géorgien', symbol: '₾', flag: '🇬🇪', rate: 2.72, decimals: 2 },
+        { code: 'KZT', name: 'Tenge kazakh', symbol: '₸', flag: '🇰🇿', rate: 490, decimals: 0 },
+        { code: 'UZS', name: 'Sum ouzbek', symbol: 'soʻm', flag: '🇺🇿', rate: 12800, decimals: 0 },
+        { code: 'NPR', name: 'Roupie népalaise', symbol: 'Rs', flag: '🇳🇵', rate: 134, decimals: 0 },
+        { code: 'MMK', name: 'Kyat birman', symbol: 'K', flag: '🇲🇲', rate: 2100, decimals: 0 },
+        { code: 'KHR', name: 'Riel cambodgien', symbol: '៛', flag: '🇰🇭', rate: 4060, decimals: 0 },
+        { code: 'LAK', name: 'Kip laotien', symbol: '₭', flag: '🇱🇦', rate: 21900, decimals: 0 },
+        { code: 'BOB', name: 'Boliviano', symbol: 'Bs', flag: '🇧🇴', rate: 6.91, decimals: 2 },
+        { code: 'PYG', name: 'Guaraní paraguayen', symbol: '₲', flag: '🇵🇾', rate: 7780, decimals: 0 },
+        { code: 'GTQ', name: 'Quetzal guatémaltèque', symbol: 'Q', flag: '🇬🇹', rate: 7.72, decimals: 2 },
+        { code: 'CRC', name: 'Colón costaricien', symbol: '₡', flag: '🇨🇷', rate: 515, decimals: 0 },
+        { code: 'DOP', name: 'Peso dominicain', symbol: 'RD$', flag: '🇩🇴', rate: 60.2, decimals: 2 },
+        { code: 'JMD', name: 'Dollar jamaïcain', symbol: 'J$', flag: '🇯🇲', rate: 158, decimals: 0 },
+        { code: 'TTD', name: 'Dollar trinidadien', symbol: 'TT$', flag: '🇹🇹', rate: 6.78, decimals: 2 },
+        { code: 'BWP', name: 'Pula botswanais', symbol: 'P', flag: '🇧🇼', rate: 13.4, decimals: 2 },
+        { code: 'RWF', name: 'Franc rwandais', symbol: 'FRw', flag: '🇷🇼', rate: 1360, decimals: 0 },
+        { code: 'UGX', name: 'Shilling ougandais', symbol: 'USh', flag: '🇺🇬', rate: 3680, decimals: 0 },
+        { code: 'TZS', name: 'Shilling tanzanien', symbol: 'TSh', flag: '🇹🇿', rate: 2720, decimals: 0 },
+        { code: 'ZMW', name: 'Kwacha zambien', symbol: 'ZK', flag: '🇿🇲', rate: 26.8, decimals: 2 },
+        { code: 'MZN', name: 'Metical mozambicain', symbol: 'MT', flag: '🇲🇿', rate: 63.9, decimals: 2 },
+        { code: 'MRU', name: 'Ouguiya mauritanien', symbol: 'UM', flag: '🇲🇷', rate: 39.8, decimals: 2 },
+        { code: 'LYD', name: 'Dinar libyen', symbol: 'LD', flag: '🇱🇾', rate: 4.82, decimals: 2 },
+        { code: 'IQD', name: 'Dinar irakien', symbol: 'IQD', flag: '🇮🇶', rate: 1310, decimals: 0 },
+        { code: 'LBP', name: 'Livre libanaise', symbol: 'LL', flag: '🇱🇧', rate: 89500, decimals: 0 },
+        { code: 'YER', name: 'Rial yéménite', symbol: '﷼', flag: '🇾🇪', rate: 250, decimals: 0 },
+        { code: 'AFN', name: 'Afghani', symbol: '؋', flag: '🇦🇫', rate: 68.5, decimals: 0 },
+        { code: 'AMD', name: 'Dram arménien', symbol: '֏', flag: '🇦🇲', rate: 388, decimals: 0 },
+        { code: 'AZN', name: 'Manat azerbaïdjanais', symbol: '₼', flag: '🇦🇿', rate: 1.70, decimals: 2 },
+        { code: 'MDL', name: 'Leu moldave', symbol: 'L', flag: '🇲🇩', rate: 17.9, decimals: 2 },
+        { code: 'MKD', name: 'Denar macédonien', symbol: 'ден', flag: '🇲🇰', rate: 56.8, decimals: 0 },
+        { code: 'BAM', name: 'Mark convertible', symbol: 'KM', flag: '🇧🇦', rate: 1.80, decimals: 2 },
+        { code: 'MVR', name: 'Rufiyaa maldivienne', symbol: 'Rf', flag: '🇲🇻', rate: 15.4, decimals: 2 },
+        { code: 'BND', name: 'Dollar brunéien', symbol: 'B$', flag: '🇧🇳', rate: 1.32, decimals: 2 },
+        { code: 'FJD', name: 'Dollar fidjien', symbol: 'FJ$', flag: '🇫🇯', rate: 2.25, decimals: 2 },
+        { code: 'PGK', name: 'Kina papou-néo-guinéen', symbol: 'K', flag: '🇵🇬', rate: 3.96, decimals: 2 },
+        { code: 'HNL', name: 'Lempira hondurien', symbol: 'L', flag: '🇭🇳', rate: 25.1, decimals: 2 },
+        { code: 'NIO', name: 'Córdoba nicaraguayen', symbol: 'C$', flag: '🇳🇮', rate: 36.8, decimals: 2 },
+        { code: 'PYB', name: 'Balboa panaméen', symbol: 'B/.', flag: '🇵🇦', rate: 1.0, decimals: 2 },
+        { code: 'HTG', name: 'Gourde haïtienne', symbol: 'G', flag: '🇭🇹', rate: 132, decimals: 0 },
+        { code: 'BBD', name: 'Dollar barbadien', symbol: 'Bds$', flag: '🇧🇧', rate: 2.0, decimals: 2 },
+        { code: 'BSD', name: 'Dollar bahaméen', symbol: 'B$', flag: '🇧🇸', rate: 1.0, decimals: 2 },
+        { code: 'XCD', name: 'Dollar des Caraïbes orientales', symbol: 'EC$', flag: '🇱🇨', rate: 2.70, decimals: 2 },
+        { code: 'XPF', name: 'Franc CFP', symbol: 'F', flag: '🇵🇫', rate: 110, decimals: 0 },
+        { code: 'SCR', name: 'Roupie seychelloise', symbol: 'SCR', flag: '🇸🇨', rate: 13.7, decimals: 2 },
+        { code: 'GMD', name: 'Dalasi gambien', symbol: 'D', flag: '🇬🇲', rate: 70, decimals: 2 },
+        { code: 'CVE', name: 'Escudo cap-verdien', symbol: 'Esc', flag: '🇨🇻', rate: 101.5, decimals: 0 },
+        { code: 'AOA', name: 'Kwanza angolais', symbol: 'Kz', flag: '🇦🇴', rate: 912, decimals: 0 },
+        { code: 'NAD', name: 'Dollar namibien', symbol: 'N$', flag: '🇳🇦', rate: 17.8, decimals: 2 },
+        { code: 'MWK', name: 'Kwacha malawite', symbol: 'MK', flag: '🇲🇼', rate: 1735, decimals: 0 },
+        { code: 'DJF', name: 'Franc djiboutien', symbol: 'Fdj', flag: '🇩🇯', rate: 178, decimals: 0 },
+        { code: 'KMF', name: 'Franc comorien', symbol: 'CF', flag: '🇰🇲', rate: 453, decimals: 0 },
+        { code: 'MNT', name: 'Tugrik mongol', symbol: '₮', flag: '🇲🇳', rate: 3400, decimals: 0 },
+        { code: 'KGS', name: 'Som kirghize', symbol: 'с', flag: '🇰🇬', rate: 86.2, decimals: 0 },
+        { code: 'TJS', name: 'Somoni tadjik', symbol: 'SM', flag: '🇹🇯', rate: 10.7, decimals: 2 },
+        { code: 'TMT', name: 'Manat turkmène', symbol: 'm', flag: '🇹🇲', rate: 3.50, decimals: 2 }
+      ].sort((a, b) => a.code.localeCompare(b.code));
+
+      // Keep popular favorites pinned on top when search is empty
+      const POPULAR_CODES = ['DZD', 'EUR', 'USD', 'GBP', 'CAD', 'MAD', 'TND', 'CHF', 'SAR', 'AED'];
+      // Fix PAB code typo safely if present
+      const pabItem = CURRENCIES.find(c => c.code === 'PYB');
+      if (pabItem) pabItem.code = 'PAB';
+
+      const PIE_EMOJIS = ['🏠', '🛒', '🚌', '🩺', '🎨', '☕', '📱', '⚡', '👕', '📚', '🎁', '🍕'];
+      const TREE_EMOJIS = ['🛟', '✈️', '🚀', '💻', '🏡', '🎓', '💍', '🚗', '🌿', '📷'];
+      const PIE_COLORS = ['#e05252', '#d99b52', '#5fa052', '#5b8fb9', '#a56cc1', '#e07a5f', '#4ea8a0', '#c46c9b'];
+
+      const STORAGE_KEY = 'pommebudget_state_v1';
+
+      function uid(prefix) {
+        return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function createDefaultState() {
+        const now = new Date();
+        const iso = (daysAgo) => {
+          const d = new Date(now.getTime() - daysAgo * 86400000);
+          return d.toISOString();
+        };
+        return {
+          settings: {
+            appName: 'PommeBudget',
+            userName: '',
+            monthLabel: 'Décembre 2026',
+            theme: 'verger',
+            soundEnabled: true,
+            currency: 'DZD'
+          },
+          auth: {
+            mode: 'guest', // 'guest' | 'demo_cloud'
+            name: '',
+            email: '',
+            lastSyncedAt: new Date().toISOString()
+          },
+          salary: 150000,
+          categories: [
+            { id: 'cat_logement', name: 'Logement', emoji: '🏠', color: '#d99b52', budget: 35000 },
+            { id: 'cat_courses', name: 'Courses', emoji: '🛒', color: '#5fa052', budget: 25000 },
+            { id: 'cat_transport', name: 'Transport', emoji: '🚌', color: '#5b8fb9', budget: 9000 },
+            { id: 'cat_sante', name: 'Santé', emoji: '🩺', color: '#e05252', budget: 8000 },
+            { id: 'cat_loisirs', name: 'Loisirs', emoji: '🎨', color: '#a56cc1', budget: 10000 }
+          ],
+          goals: [
+            { id: 'goal_urgence', name: 'Fonds d\'urgence', emoji: '🛟', target: 100000, baseSaved: 45000 },
+            { id: 'goal_voyage', name: 'Voyage', emoji: '✈️', target: 80000, baseSaved: 24000 },
+            { id: 'goal_projets', name: 'Projets', emoji: '🚀', target: 60000, baseSaved: 18000 }
+          ],
+          transactions: [
+            { id: 'tx_1', type: 'expense', targetId: 'cat_logement', amount: 32000, note: 'Loyer mensuel', date: iso(12) },
+            { id: 'tx_2', type: 'expense', targetId: 'cat_courses', amount: 12500, note: 'Marché & épicerie', date: iso(9) },
+            { id: 'tx_3', type: 'expense', targetId: 'cat_transport', amount: 4200, note: 'Essence & navettes', date: iso(7) },
+            { id: 'tx_4', type: 'expense', targetId: 'cat_sante', amount: 3500, note: 'Pharmacie', date: iso(5) },
+            { id: 'tx_5', type: 'expense', targetId: 'cat_loisirs', amount: 11200, note: 'Sortie & livres', date: iso(3) },
+            { id: 'tx_6', type: 'saving', targetId: 'goal_urgence', amount: 12000, note: 'Versement du mois', date: iso(4) },
+            { id: 'tx_7', type: 'saving', targetId: 'goal_voyage', amount: 8000, note: 'Cagnotte escapade', date: iso(2) },
+            { id: 'tx_8', type: 'expense', targetId: 'cat_courses', amount: 5400, note: 'Fruits, légumes & pain', date: iso(1) }
+          ]
+        };
+      }
+
+      /* ---------------- SOUND ENGINE (Web Audio API, no external files) ---------------- */
+      let audioCtx = null;
+      function getAudioCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playSound(kind) {
+        if (!state || !state.settings.soundEnabled) return;
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const tone = (freq, start, dur, type, vol, endFreq) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, now + start);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + start + dur);
+          gain.gain.setValueAtTime(0.0001, now + start);
+          gain.gain.linearRampToValueAtTime(vol, now + start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + start);
+          osc.stop(now + start + dur + 0.02);
+        };
+        if (kind === 'click') {
+          tone(520, 0, 0.06, 'triangle', 0.06, 420);
+        } else if (kind === 'add') {
+          tone(440, 0, 0.09, 'sine', 0.08, 660);
+          tone(660, 0.06, 0.11, 'sine', 0.05, 740);
+        } else if (kind === 'refund') {
+          tone(587, 0, 0.09, 'sine', 0.07, 494);
+          tone(494, 0.06, 0.12, 'triangle', 0.06, 523);
+        } else if (kind === 'save') {
+          tone(523.25, 0, 0.16, 'sine', 0.08);
+          tone(659.25, 0.08, 0.18, 'sine', 0.08);
+          tone(783.99, 0.16, 0.22, 'sine', 0.09);
+          tone(1046.5, 0.25, 0.34, 'triangle', 0.07);
+        } else if (kind === 'alert') {
+          tone(370, 0, 0.16, 'triangle', 0.09, 320);
+          tone(310, 0.14, 0.24, 'triangle', 0.09, 270);
+        }
+      }
+
+      /* ---------------- CONFETTI SPARKLES ---------------- */
+      const fxCanvas = document.getElementById('fx-canvas');
+      const fxCtx = fxCanvas.getContext('2d');
+      let particles = [];
+      let fxRaf = null;
+
+      function resizeFxCanvas() {
+        fxCanvas.width = window.innerWidth;
+        fxCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeFxCanvas);
+      resizeFxCanvas();
+
+      function launchSparkles(x, y, palette) {
+        const colors = palette || ['#ff7b7b', '#7bc46b', '#f4c15d', '#ffe1a8'];
+        for (let i = 0; i < 22; i++) {
+          const angle = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.4;
+          const speed = 2.4 + Math.random() * 4.2;
+          particles.push({
+            x: x ?? window.innerWidth / 2,
+            y: y ?? window.innerHeight / 2,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.2,
+            size: 4 + Math.random() * 4.5,
+            color: colors[i % colors.length],
+            life: 1,
+            decay: 0.018 + Math.random() * 0.015,
+            shape: i % 3 === 0 ? 'circle' : 'leaf'
+          });
+        }
+        if (!fxRaf) tickParticles();
+      }
+
+      function tickParticles() {
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+        particles = particles.filter(p => p.life > 0);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.16;
+          p.life -= p.decay;
+          fxCtx.save();
+          fxCtx.globalAlpha = Math.max(0, p.life);
+          fxCtx.fillStyle = p.color;
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate(p.vx * 0.2);
+          if (p.shape === 'circle') {
+            fxCtx.beginPath();
+            fxCtx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+            fxCtx.fill();
+          } else {
+            fxCtx.beginPath();
+            fxCtx.ellipse(0, 0, p.size, p.size * 0.48, 0, 0, Math.PI * 2);
+            fxCtx.fill();
+          }
+          fxCtx.restore();
+        }
+        if (particles.length > 0) {
+          fxRaf = requestAnimationFrame(tickParticles);
+        } else {
+          fxRaf = null;
+          fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+        }
+      }
+
+      /* ---------------- STATE LOAD & SAVE ---------------- */
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return createDefaultState();
+          const def = createDefaultState();
+          return {
+            settings: { ...def.settings, ...(parsed.settings || {}) },
+            auth: { ...def.auth, ...(parsed.auth || {}) },
+            salary: Number.isFinite(Number(parsed.salary)) ? Math.max(0, Number(parsed.salary)) : def.salary,
+            categories: Array.isArray(parsed.categories) ? parsed.categories : def.categories,
+            goals: Array.isArray(parsed.goals) ? parsed.goals : def.goals,
+            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : def.transactions
+          };
+        } catch (err) {
+          return createDefaultState();
+        }
+      }
+
+      let state = loadState();
+      let activeView = 'verger';
+      let lastAlertedOver = new Set();
+
+      function saveState(label) {
+        state.auth.lastSyncedAt = new Date().toISOString();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Storage blocked or full
+        }
+        updateSyncIndicator(label);
+      }
+
+      function updateSyncIndicator(customMsg) {
+        const dot = document.getElementById('sync-dot');
+        const label = document.getElementById('auth-btn-label');
+        const meta = document.getElementById('sync-meta-text');
+        const cardTitle = document.getElementById('auth-card-title');
+        const cardSub = document.getElementById('auth-card-sub');
+        const avatar = document.getElementById('auth-avatar');
+        const connectLabel = document.getElementById('google-connect-label');
+        const logoutBtn = document.getElementById('google-logout-btn');
+
+        const isDemoCloud = state.auth.mode === 'demo_cloud';
+        if (dot) dot.style.background = isDemoCloud ? '#4285F4' : 'var(--leaf)';
+        if (label) label.textContent = isDemoCloud ? (state.auth.name || 'Compte Google') : 'Invité local';
+        if (cardTitle) cardTitle.textContent = isDemoCloud ? (state.auth.name || 'Session Google (démo)') : 'Mode invité (local)';
+        if (cardSub) cardSub.textContent = isDemoCloud ? (state.auth.email || 'Synchronisation cloud simulée active') : 'Sauvegardé automatiquement sur cet appareil';
+        if (avatar) avatar.textContent = isDemoCloud ? ((state.auth.name || 'G').charAt(0).toUpperCase()) : '🍏';
+        if (connectLabel) connectLabel.textContent = isDemoCloud ? 'Gérer la connexion' : 'Continuer avec Google';
+        if (logoutBtn) logoutBtn.classList.toggle('hidden', !isDemoCloud);
+
+        if (meta) {
+          const d = new Date(state.auth.lastSyncedAt || Date.now());
+          const timeStr = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+          meta.textContent = customMsg || (isDemoCloud ? `Synchronisé (démo cloud) à ${timeStr}` : `Sauvegardé localement à ${timeStr}`);
+        }
+      }
+
+      /* ---------------- FORMATTERS & CALCULATIONS ---------------- */
+      function getCurrency(code) {
+        return CURRENCIES.find(c => c.code === code) || CURRENCIES.find(c => c.code === 'DZD') || CURRENCIES[0];
+      }
+
+      function formatMoney(amount, codeOverride) {
+        const cur = getCurrency(codeOverride || state.settings.currency);
+        const val = Number.isFinite(Number(amount)) ? Number(amount) : 0;
+        const abs = Math.abs(val);
+        const isZeroDec = cur.decimals === 0 || (abs >= 100 && Math.abs(val - Math.round(val)) < 0.005);
+        try {
+          const formatted = new Intl.NumberFormat('fr-FR', {
+            style: 'currency',
+            currency: cur.code,
+            minimumFractionDigits: isZeroDec ? 0 : Math.min(cur.decimals, 2),
+            maximumFractionDigits: isZeroDec ? 0 : cur.decimals
+          }).format(val);
+          // Friendlier local display for DZD
+          if (cur.code === 'DZD') return formatted.replace(/DZD/g, 'DA');
+          return formatted;
+        } catch (err) {
+          const num = new Intl.NumberFormat('fr-FR', {
+            minimumFractionDigits: isZeroDec ? 0 : 2,
+            maximumFractionDigits: isZeroDec ? 0 : 2
+          }).format(val);
+          return `${num} ${cur.symbol}`;
+        }
+      }
+
+      function computeTotals() {
+        const catSpent = {};
+        for (const c of state.categories) catSpent[c.id] = 0;
+
+        const goalDepositedThisMonth = {};
+        for (const g of state.goals) goalDepositedThisMonth[g.id] = 0;
+
+        for (const tx of state.transactions) {
+          const amt = Number(tx.amount) || 0;
+          if (tx.type === 'expense' && tx.targetId in catSpent) {
+            catSpent[tx.targetId] += amt;
+          } else if (tx.type === 'refund' && tx.targetId in catSpent) {
+            catSpent[tx.targetId] -= amt;
+          } else if (tx.type === 'saving' && tx.targetId in goalDepositedThisMonth) {
+            goalDepositedThisMonth[tx.targetId] += amt;
+          } else if (tx.type === 'saving_withdraw' && tx.targetId in goalDepositedThisMonth) {
+            goalDepositedThisMonth[tx.targetId] -= amt;
+          }
+        }
+
+        for (const k of Object.keys(catSpent)) {
+          if (catSpent[k] < 0) catSpent[k] = 0;
+        }
+        const totalSpent = Object.values(catSpent).reduce((a, b) => a + b, 0);
+        const totalSavedFromSalary = Object.values(goalDepositedThisMonth).reduce((a, b) => a + b, 0);
+        const remaining = state.salary - totalSpent - totalSavedFromSalary;
+        const pctRemaining = state.salary > 0 ? Math.max(0, Math.min(100, (remaining / state.salary) * 100)) : 0;
+
+        const goalTotals = {};
+        for (const g of state.goals) {
+          goalTotals[g.id] = Math.max(0, (Number(g.baseSaved) || 0) + (goalDepositedThisMonth[g.id] || 0));
+        }
+
+        return { catSpent, goalDepositedThisMonth, goalTotals, totalSpent, totalSavedFromSalary, remaining, pctRemaining };
+      }
+
+      /* ---------------- TOAST ---------------- */
+      function showToast(msg, tone) {
+        const root = document.getElementById('toast-root');
+        const el = document.createElement('div');
+        el.className = 'pointer-events-auto px-4 py-2.5 rounded-2xl shadow-lg border text-sm font-medium flex items-center gap-2 max-w-full';
+        el.style.animation = 'toastIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        if (tone === 'warn') {
+          el.style.background = 'var(--warning-bg)';
+          el.style.borderColor = 'var(--warning-border)';
+          el.style.color = 'var(--warning-text)';
+        } else if (tone === 'success') {
+          el.style.background = 'var(--leaf-soft)';
+          el.style.borderColor = 'var(--leaf)';
+          el.style.color = 'var(--leaf-dark)';
+        } else {
+          el.style.background = 'var(--bg-card)';
+          el.style.borderColor = 'var(--border-strong)';
+          el.style.color = 'var(--text-main)';
+        }
+        el.textContent = msg;
+        root.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2800);
+      }
+
+      /* ---------------- MODAL HELPER ---------------- */
+      const modalRoot = document.getElementById('modal-root');
+      const modalBody = document.getElementById('modal-body');
+      let currentModalCleanup = null;
+
+      function openModal(html, onReady) {
+        modalBody.innerHTML = html;
+        modalRoot.classList.remove('hidden');
+        modalRoot.classList.add('flex');
+        const firstInput = modalBody.querySelector('input, select, button');
+        if (firstInput) setTimeout(() => firstInput.focus(), 40);
+        if (typeof onReady === 'function') currentModalCleanup = onReady(modalBody) || null;
+      }
+
+      function closeModal() {
+        modalRoot.classList.add('hidden');
+        modalRoot.classList.remove('flex');
+        modalBody.innerHTML = '';
+        if (currentModalCleanup) {
+          currentModalCleanup();
+          currentModalCleanup = null;
+        }
+      }
+
+      document.getElementById('modal-close-btn').addEventListener('click', () => {
+        playSound('click');
+        closeModal();
+      });
+      modalRoot.addEventListener('click', (e) => {
+        if (e.target === modalRoot) closeModal();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modalRoot.classList.contains('hidden')) closeModal();
+      });
+
+      /* ---------------- NAVIGATION ---------------- */
+      function setView(view) {
+        activeView = view;
+        ['verger', 'transactions', 'parametres'].forEach(v => {
+          const sec = document.getElementById('view-' + v);
+          if (sec) sec.classList.toggle('hidden', v !== view);
+        });
+        document.querySelectorAll('[data-nav]').forEach(btn => {
+          const isActive = btn.dataset.nav === view;
+          btn.classList.toggle('tab-active', isActive);
+          btn.classList.toggle('tab-inactive', !isActive);
+        });
+        if (view === 'transactions') renderTransactions();
+        if (view === 'parametres') renderSettingsForm();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playSound('click');
+          setView(btn.dataset.nav);
+        });
+      });
+      document.getElementById('brand-btn').addEventListener('click', () => {
+        playSound('click');
+        setView('verger');
+      });
+      document.getElementById('goto-history-btn').addEventListener('click', () => {
+        playSound('click');
+        setView('transactions');
+      });
+
+      /* ---------------- SVG BUILDERS ---------------- */
+      function buildBigAppleBites(pctConsumed) {
+        // Progressive cute bite scallops on the upper-right rim as the apple is eaten
+        const bites = [];
+        if (pctConsumed >= 18) bites.push('<circle cx="212" cy="112" r="22" />');
+        if (pctConsumed >= 35) bites.push('<circle cx="206" cy="142" r="20" />');
+        if (pctConsumed >= 55) bites.push('<circle cx="195" cy="96" r="19" />');
+        if (pctConsumed >= 72) bites.push('<circle cx="188" cy="166" r="20" />');
+        if (pctConsumed >= 88) bites.push('<circle cx="182" cy="130" r="22" />');
+        return bites.join('');
+      }
+
+      function buildPieSvg(ratio, isOver, color, emoji) {
+        const clamped = Math.max(0, Math.min(1, ratio));
+        const r = 34;
+        const circ = 2 * Math.PI * r;
+        const dash = circ * clamped;
+        const strokeCol = isOver ? 'var(--warning-border)' : color;
+        return `
+          <div class="relative w-24 h-24 flex-shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 110 110" class="w-full h-full overflow-visible" aria-hidden="true">
+              ${isOver ? `
+                <path class="animate-steam-1" d="M40 16 C36 8, 44 4, 40 -2" stroke="var(--warning-border)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <path class="animate-steam-2" d="M68 14 C72 6, 64 2, 68 -4" stroke="var(--warning-border)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              ` : ''}
+              <!-- Scalloped crust -->
+              <circle cx="55" cy="55" r="46" fill="var(--crust-light)" stroke="var(--crust-dark)" stroke-width="2.2" stroke-dasharray="10 4" />
+              <circle cx="55" cy="55" r="41" fill="var(--crust)" />
+              <!-- Inner cream plate -->
+              <circle cx="55" cy="55" r="35" fill="var(--apple-flesh)" />
+              <!-- Dynamic filling slice ring -->
+              <circle cx="55" cy="55" r="${r}" fill="none" stroke="${strokeCol}" stroke-width="14"
+                stroke-dasharray="${dash} ${circ}" stroke-linecap="butt"
+                transform="rotate(-90 55 55)"
+                style="transition: stroke-dasharray 0.55s cubic-bezier(0.34, 1.3, 0.64, 1); opacity: 0.92;" />
+              <!-- Subtle lattice lines -->
+              <g stroke="rgba(255,235,205,0.45)" stroke-width="2" stroke-linecap="round">
+                <line x1="27" y1="45" x2="83" y2="45" />
+                <line x1="27" y1="65" x2="83" y2="65" />
+                <line x1="45" y1="27" x2="45" y2="83" />
+                <line x1="65" y1="27" x2="65" y2="83" />
+              </g>
+              <!-- Center badge -->
+              <circle cx="55" cy="55" r="17" fill="var(--bg-card)" stroke="${isOver ? 'var(--warning-border)' : 'var(--border)'}" stroke-width="1.8" />
+            </svg>
+            <span class="absolute text-xl select-none" aria-hidden="true">${emoji}</span>
+          </div>
+        `;
+      }
+
+      function buildTreeSvg(progress, animateLast) {
+        const clamped = Math.max(0, Math.min(1, progress));
+        const slots = [
+          [42, 54], [64, 46], [84, 58], [52, 72], [75, 74],
+          [38, 76], [90, 74], [58, 34], [74, 38], [62, 60]
+        ];
+        const ripeCount = clamped >= 1 ? slots.length : Math.floor(clamped * slots.length);
+        const applesMarkup = slots.map(([cx, cy], idx) => {
+          const isRipe = idx < ripeCount;
+          if (!isRipe) {
+            return `<circle cx="${cx}" cy="${cy}" r="3" fill="rgba(255,255,255,0.38)" />`;
+          }
+          const popClass = animateLast && idx === ripeCount - 1 ? 'ripe-apple ripe-apple-pop' : 'ripe-apple';
+          return `
+            <g class="${popClass}">
+              <circle cx="${cx}" cy="${cy}" r="6.2" fill="var(--accent)" stroke="var(--accent-dark)" stroke-width="1" />
+              <circle cx="${cx - 1.8}" cy="${cy - 1.8}" r="1.7" fill="rgba(255,255,255,0.55)" />
+            </g>
+          `;
+        }).join('');
+
+        return `
+          <svg viewBox="0 0 128 128" class="w-28 h-28 flex-shrink-0 overflow-visible" aria-hidden="true">
+            <!-- Grass mound -->
+            <ellipse cx="64" cy="116" rx="44" ry="8" fill="var(--grass)" />
+            <!-- Trunk & branches -->
+            <path d="M56 116 C57 98, 56 84, 54 70 L74 70 C72 84, 71 98, 72 116 Z" fill="var(--trunk)" />
+            <path d="M59 84 L48 72" stroke="var(--trunk-dark)" stroke-width="4" stroke-linecap="round" />
+            <path d="M69 84 L81 73" stroke="var(--trunk-dark)" stroke-width="4" stroke-linecap="round" />
+            <!-- Cozy fluffy canopy -->
+            <circle cx="42" cy="68" r="24" fill="var(--leaf)" />
+            <circle cx="86" cy="68" r="24" fill="var(--leaf)" />
+            <circle cx="64" cy="48" r="28" fill="var(--leaf-light)" />
+            <circle cx="64" cy="64" r="26" fill="var(--leaf)" />
+            <circle cx="52" cy="42" r="14" fill="var(--leaf-light)" opacity="0.65" />
+            <!-- Ripe apples -->
+            ${applesMarkup}
+          </svg>
+        `;
+      }
+
+      /* ---------------- MAIN RENDER ---------------- */
+      function renderAll(opts = {}) {
+        const totals = computeTotals();
+        const cur = getCurrency(state.settings.currency);
+
+        // Theme & Titles
+        document.documentElement.setAttribute('data-theme', state.settings.theme || 'verger');
+        document.title = `${state.settings.appName || 'PommeBudget'} — Mon budget tout doux`;
+        document.getElementById('app-title-header').textContent = state.settings.appName || 'PommeBudget';
+        document.getElementById('user-greeting-header').textContent = state.settings.userName
+          ? `Bonjour ${state.settings.userName} 🌿`
+          : 'Bienvenue dans votre verger';
+        document.getElementById('hero-month-label').textContent = state.settings.monthLabel || 'Budget du mois';
+        document.getElementById('currency-quick-flag').textContent = cur.flag;
+        document.getElementById('currency-quick-code').textContent = cur.code;
+        document.getElementById('sound-quick-btn').textContent = state.settings.soundEnabled ? '🔔' : '🔕';
+        document.getElementById('sound-quick-btn').title = state.settings.soundEnabled ? 'Sons activés' : 'Sons coupés';
+
+        // Hero Apple & KPIs
+        const remainingEl = document.getElementById('remaining-amount');
+        remainingEl.textContent = formatMoney(totals.remaining);
+        remainingEl.style.color = totals.remaining < 0 ? 'var(--warning-text)' : 'var(--text-main)';
+
+        const pctRem = Math.round(totals.pctRemaining);
+        const pctConsumed = 100 - pctRem;
+        const appleFill = document.getElementById('apple-fill-level');
+        // Map 100% remaining -> y=52 (full apple), 0% -> y=236 (empty)
+        const fillY = 236 - (totals.pctRemaining / 100) * 184;
+        appleFill.style.transform = `translateY(${fillY.toFixed(1)}px)`;
+        document.getElementById('apple-bites-group').innerHTML = buildBigAppleBites(pctConsumed);
+
+        const pill = document.getElementById('apple-percent-pill');
+        pill.textContent = totals.remaining < 0 ? 'Dépassement !' : `${pctRem}% intacte`;
+        pill.style.color = totals.remaining < 0 ? 'var(--warning-text)' : (pctRem <= 20 ? 'var(--crust-dark)' : 'var(--accent)');
+
+        const expr = document.getElementById('apple-expression');
+        if (totals.remaining < 0) {
+          expr.innerHTML = `
+            <path d="M104 146 L114 152 M114 146 L104 152" stroke="var(--text-main)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M146 146 L156 152 M156 146 L146 152" stroke="var(--text-main)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M118 172 Q130 162 142 172" stroke="var(--text-main)" stroke-width="3" stroke-linecap="round" fill="none"/>
+          `;
+        } else if (pctRem < 25) {
+          expr.innerHTML = `
+            <circle cx="109" cy="148" r="5" fill="#3b2416"/>
+            <circle cx="151" cy="148" r="5" fill="#3b2416"/>
+            <circle cx="107.5" cy="146.5" r="1.6" fill="#fff"/>
+            <circle cx="149.5" cy="146.5" r="1.6" fill="#fff"/>
+            <ellipse cx="130" cy="168" rx="6" ry="5" fill="#3b2416"/>
+          `;
+        } else {
+          expr.innerHTML = `
+            <circle cx="109" cy="148" r="5.5" fill="#3b2416"/>
+            <circle cx="151" cy="148" r="5.5" fill="#3b2416"/>
+            <circle cx="107" cy="146" r="2" fill="#fff"/>
+            <circle cx="149" cy="146" r="2" fill="#fff"/>
+            <path d="M120 164 Q130 175 140 164" stroke="#3b2416" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          `;
+        }
+
+        const subline = document.getElementById('remaining-subline');
+        if (totals.remaining < 0) {
+          subline.textContent = `Oups, votre budget mensuel est dépassé de ${formatMoney(Math.abs(totals.remaining))}.`;
+          subline.style.color = 'var(--warning-text)';
+        } else if (pctRem >= 50) {
+          subline.textContent = 'Votre Grande Pomme est bien croquante ce mois-ci ✨';
+          subline.style.color = 'var(--text-muted)';
+        } else if (pctRem >= 20) {
+          subline.textContent = 'Encore de belles parts disponibles — continuez en douceur.';
+          subline.style.color = 'var(--text-muted)';
+        } else {
+          subline.textContent = 'Plus que quelques bouchées ! Pensez à ménager vos tartes.';
+          subline.style.color = 'var(--crust-dark)';
+        }
+
+        document.getElementById('kpi-salary').textContent = formatMoney(state.salary);
+        document.getElementById('kpi-spent').textContent = formatMoney(totals.totalSpent);
+        document.getElementById('kpi-saved').textContent = formatMoney(totals.totalSavedFromSalary);
+
+        const spentPct = state.salary > 0 ? Math.min(100, (totals.totalSpent / state.salary) * 100) : 0;
+        const savedPct = state.salary > 0 ? Math.min(100 - spentPct, (totals.totalSavedFromSalary / state.salary) * 100) : 0;
+        document.getElementById('bar-spent').style.width = `${Math.max(0, spentPct).toFixed(1)}%`;
+        document.getElementById('bar-saved').style.width = `${Math.max(0, savedPct).toFixed(1)}%`;
+        document.getElementById('hero-ratio-text').textContent = `${Math.round(spentPct)}% dépensé • ${Math.round(savedPct)}% épargné`;
+
+        // Categories (Pies)
+        renderCategories(totals, opts.poppedCatId);
+
+        // Goals (Apple Trees)
+        renderGoals(totals, opts.poppedGoalId);
+
+        // Sync indicator
+        updateSyncIndicator();
+
+        // Keep other views updated if visible
+        if (activeView === 'transactions') renderTransactions();
+        if (activeView === 'parametres') renderSettingsForm();
+      }
+
+      function renderCategories(totals, poppedCatId) {
+        const grid = document.getElementById('categories-grid');
+        if (state.categories.length === 0) {
+          grid.innerHTML = `<div class="col-span-full cozy-card p-8 text-center text-sm" style="color: var(--text-muted);">Aucune tarte pour le moment. Cliquez sur « ＋ Nouvelle tarte » pour commencer !</div>`;
+          return;
+        }
+        grid.innerHTML = state.categories.map(cat => {
+          const spent = totals.catSpent[cat.id] || 0;
+          const budget = Math.max(0, Number(cat.budget) || 0);
+          const ratio = budget > 0 ? spent / budget : (spent > 0 ? 1.2 : 0);
+          const pct = Math.round(ratio * 100);
+          const isOver = budget > 0 ? spent > budget : spent > 0;
+          const diff = budget - spent;
+          const shakeClass = (isOver && poppedCatId === cat.id) ? 'animate-shake' : '';
+
+          if (isOver && !lastAlertedOver.has(cat.id)) {
+            lastAlertedOver.add(cat.id);
+          } else if (!isOver) {
+            lastAlertedOver.delete(cat.id);
+          }
+
+          return `
+            <article class="cozy-card cozy-card-interactive p-4 flex flex-col gap-3 ${isOver ? 'pie-over-budget' : ''} ${shakeClass}" data-cat-id="${cat.id}">
+              <div class="flex items-start gap-3">
+                ${buildPieSvg(ratio, isOver, cat.color || '#d99b52', cat.emoji || '🥧')}
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-display font-bold text-lg leading-tight truncate">${escapeHtml(cat.name)}</h3>
+                    <button type="button" data-edit-cat="${cat.id}" class="btn-cozy w-7 h-7 rounded-lg flex items-center justify-center text-xs flex-shrink-0" style="background: var(--bg-card-soft); color: var(--text-muted);" title="Modifier la catégorie" aria-label="Modifier ${escapeHtml(cat.name)}">✏️</button>
+                  </div>
+                  <div class="text-sm font-bold tabular-nums" style="color: ${isOver ? 'var(--warning-text)' : 'var(--text-main)'};">
+                    ${formatMoney(spent)} <span class="font-normal text-xs" style="color: var(--text-muted);">/ ${formatMoney(budget)}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${isOver
+                      ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background: rgba(229,122,91,0.22); color: var(--warning-text);">⚠️ +${formatMoney(Math.abs(diff))} dépassé</span>`
+                      : `<span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full" style="background: var(--bg-card-soft); color: var(--text-muted);">Reste ${formatMoney(Math.max(0, diff))} (${Math.min(999, pct)}%)</span>`
+                    }
+                  </div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" data-cat-minus="${cat.id}" class="btn-cozy py-2 px-3 text-sm border flex items-center justify-center gap-1.5" style="background: var(--bg-card); border-color: var(--border); color: var(--text-main);" ${spent <= 0 ? 'disabled style="opacity:0.45; cursor:not-allowed; background: var(--bg-card); border-color: var(--border);"' : ''} aria-label="Réduire ou rembourser ${escapeHtml(cat.name)}">
+                  <span class="font-bold text-base leading-none">−</span><span>Réduire</span>
+                </button>
+                <button type="button" data-cat-plus="${cat.id}" class="btn-cozy py-2 px-3 text-sm text-white flex items-center justify-center gap-1.5 shadow-sm" style="background: ${isOver ? 'var(--warning-border)' : 'var(--accent)'};" aria-label="Ajouter une dépense dans ${escapeHtml(cat.name)}">
+                  <span class="font-bold text-base leading-none">+</span><span>Dépenser</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderGoals(totals, poppedGoalId) {
+        const grid = document.getElementById('goals-grid');
+        if (state.goals.length === 0) {
+          grid.innerHTML = `<div class="col-span-full cozy-card p-8 text-center text-sm" style="color: var(--text-muted);">Aucun pommier planté. Cliquez sur « 🌱 Planter un pommier » pour créer un objectif d'épargne !</div>`;
+          return;
+        }
+        grid.innerHTML = state.goals.map(goal => {
+          const saved = totals.goalTotals[goal.id] || 0;
+          const target = Math.max(1, Number(goal.target) || 1);
+          const ratio = Math.min(1, saved / target);
+          const pct = Math.round(ratio * 100);
+          const remaining = Math.max(0, target - saved);
+          const done = saved >= target;
+
+          return `
+            <article class="cozy-card cozy-card-interactive p-4 flex flex-col gap-3" data-goal-id="${goal.id}">
+              <div class="flex items-center gap-3">
+                ${buildTreeSvg(ratio, poppedGoalId === goal.id)}
+                <div class="min-w-0 flex-1 space-y-1.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-display font-bold text-lg leading-tight truncate flex items-center gap-1.5">
+                      <span>${goal.emoji || '🌳'}</span><span>${escapeHtml(goal.name)}</span>
+                    </h3>
+                    <button type="button" data-edit-goal="${goal.id}" class="btn-cozy w-7 h-7 rounded-lg flex items-center justify-center text-xs flex-shrink-0" style="background: var(--bg-card-soft); color: var(--text-muted);" title="Modifier le pommier" aria-label="Modifier ${escapeHtml(goal.name)}">✏️</button>
+                  </div>
+                  <div class="text-sm font-bold tabular-nums" style="color: var(--leaf-dark);">
+                    ${formatMoney(saved)} <span class="font-normal text-xs" style="color: var(--text-muted);">/ ${formatMoney(target)}</span>
+                  </div>
+                  <div class="h-2.5 w-full rounded-full overflow-hidden" style="background: var(--bg-card-soft);">
+                    <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background: ${done ? 'var(--crust)' : 'var(--leaf)'};"></div>
+                  </div>
+                  <div class="text-[11px] font-medium" style="color: var(--text-muted);">
+                    ${done ? '🎉 Objectif récolté à 100% !' : `Encore ${formatMoney(remaining)} (${pct}% mûr)`}
+                  </div>
+                </div>
+              </div>
+              <div class="grid grid-cols-5 gap-2 pt-1">
+                <button type="button" data-goal-withdraw="${goal.id}" class="col-span-2 btn-cozy py-2 px-2 text-xs sm:text-sm border flex items-center justify-center gap-1" style="background: var(--bg-card); border-color: var(--border); color: var(--text-muted);" title="Retirer vers la Grande Pomme">
+                  <span>↩️</span> Retirer
+                </button>
+                <button type="button" data-goal-feed="${goal.id}" class="col-span-3 btn-cozy py-2 px-3 text-sm text-white flex items-center justify-center gap-1.5 shadow-sm" style="background: var(--leaf);">
+                  <span>🍎</span> Alimenter
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      /* ---------------- TRANSACTIONS VIEW ---------------- */
+      function renderTransactions() {
+        const targetSelect = document.getElementById('tx-filter-target');
+        const prevTarget = targetSelect.value;
+        targetSelect.innerHTML = `<option value="all">Toutes catégories & pommiers</option>` +
+          state.categories.map(c => `<option value="${c.id}">${escapeHtml(c.emoji + ' ' + c.name)}</option>`).join('') +
+          state.goals.map(g => `<option value="${g.id}">${escapeHtml((g.emoji || '🌳') + ' ' + g.name)}</option>`).join('');
+        if ([...targetSelect.options].some(o => o.value === prevTarget)) targetSelect.value = prevTarget;
+
+        const q = (document.getElementById('tx-search').value || '').trim().toLowerCase();
+        const typeFilter = document.getElementById('tx-filter-type').value;
+        const targetFilter = targetSelect.value;
+
+        const getTargetInfo = (tx) => {
+          const cat = state.categories.find(c => c.id === tx.targetId);
+          if (cat) return { name: cat.name, emoji: cat.emoji || '🥧', kind: 'tarte' };
+          const goal = state.goals.find(g => g.id === tx.targetId);
+          if (goal) return { name: goal.name, emoji: goal.emoji || '🌳', kind: 'pommier' };
+          return { name: 'Élément supprimé', emoji: '🍂', kind: '' };
+        };
+
+        const filtered = [...state.transactions]
+          .sort((a, b) => new Date(b.date) - new Date(a.date))
+          .filter(tx => {
+            if (typeFilter !== 'all' && tx.type !== typeFilter) return false;
+            if (targetFilter !== 'all' && tx.targetId !== targetFilter) return false;
+            if (q) {
+              const info = getTargetInfo(tx);
+              const hay = `${tx.note || ''} ${info.name}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+
+        const sumOut = filtered.reduce((acc, tx) => {
+          if (tx.type === 'expense' || tx.type === 'saving') return acc + (Number(tx.amount) || 0);
+          return acc;
+        }, 0);
+        const sumIn = filtered.reduce((acc, tx) => {
+          if (tx.type === 'refund' || tx.type === 'saving_withdraw') return acc + (Number(tx.amount) || 0);
+          return acc;
+        }, 0);
+
+        document.getElementById('tx-summary-bar').innerHTML = `
+          <span><strong>${filtered.length}</strong> mouvement${filtered.length > 1 ? 's' : ''} affiché${filtered.length > 1 ? 's' : ''}</span>
+          <span class="tabular-nums">Sorties/épargne : <strong style="color:var(--text-main);">${formatMoney(sumOut)}</strong>${sumIn > 0 ? ` • Retours : <strong style="color:var(--leaf-dark);">${formatMoney(sumIn)}</strong>` : ''}</span>
+        `;
+
+        const list = document.getElementById('tx-list');
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="py-12 text-center text-sm" style="color: var(--text-muted);">Aucune transaction ne correspond à ce filtre 🍃</div>`;
+          return;
+        }
+
+        const typeLabels = {
+          expense: { label: 'Dépense', sign: '−', color: 'var(--accent)' },
+          refund: { label: 'Remboursement', sign: '+', color: 'var(--leaf-dark)' },
+          saving: { label: 'Épargne versée', sign: '−', color: 'var(--leaf-dark)' },
+          saving_withdraw: { label: 'Retrait pommier', sign: '+', color: 'var(--crust-dark)' }
+        };
+
+        list.innerHTML = filtered.map(tx => {
+          const info = getTargetInfo(tx);
+          const meta = typeLabels[tx.type] || typeLabels.expense;
+          const dateStr = new Date(tx.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+          return `
+            <div class="py-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-10 h-10 rounded-2xl flex items-center justify-center text-lg flex-shrink-0" style="background: var(--bg-card-soft);">${info.emoji}</span>
+                <div class="min-w-0">
+                  <div class="font-semibold text-sm truncate">${escapeHtml(tx.note || info.name)}</div>
+                  <div class="text-xs flex flex-wrap items-center gap-1.5" style="color: var(--text-muted);">
+                    <span>${escapeHtml(info.name)}</span>
+                    <span>•</span>
+                    <span>${meta.label}</span>
+                    <span>•</span>
+                    <span>${dateStr}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5 flex-shrink-0">
+                <span class="font-display font-bold text-sm sm:text-base tabular-nums" style="color: ${meta.color};">${meta.sign}${formatMoney(tx.amount)}</span>
+                <button type="button" data-del-tx="${tx.id}" class="btn-cozy w-8 h-8 rounded-xl flex items-center justify-center text-xs" style="background: var(--bg-card-soft); color: var(--text-muted);" title="Supprimer cette ligne" aria-label="Supprimer la transaction">🗑️</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('tx-search').addEventListener('input', renderTransactions);
+      document.getElementById('tx-filter-type').addEventListener('change', renderTransactions);
+      document.getElementById('tx-filter-target').addEventListener('change', renderTransactions);
+
+      /* ---------------- SETTINGS VIEW ---------------- */
+      function renderSettingsForm() {
+        document.getElementById('setting-app-name').value = state.settings.appName || 'PommeBudget';
+        document.getElementById('setting-user-name').value = state.settings.userName || '';
+        document.getElementById('setting-month-label').value = state.settings.monthLabel || '';
+
+        const soundBtn = document.getElementById('setting-sound-toggle');
+        const knob = document.getElementById('setting-sound-knob');
+        soundBtn.setAttribute('aria-pressed', state.settings.soundEnabled ? 'true' : 'false');
+        soundBtn.style.background = state.settings.soundEnabled ? 'var(--leaf)' : 'var(--border-strong)';
+        knob.classList.toggle('translate-x-6', state.settings.soundEnabled);
+        knob.classList.toggle('translate-x-0', !state.settings.soundEnabled);
+
+        document.querySelectorAll('[data-theme-choice]').forEach(btn => {
+          const active = btn.dataset.themeChoice === state.settings.theme;
+          btn.style.boxShadow = active ? '0 0 0 3px var(--accent)' : 'none';
+        });
+
+        const cur = getCurrency(state.settings.currency);
+        document.getElementById('current-currency-badge').textContent = cur.code;
+        document.getElementById('settings-currency-display').textContent = `${cur.flag} ${cur.name} (${cur.code})`;
+        document.getElementById('currency-format-preview').textContent = formatMoney(state.salary);
+        updateSyncIndicator();
+      }
+
+      document.getElementById('setting-app-name').addEventListener('input', (e) => {
+        state.settings.appName = e.target.value.trim() || 'PommeBudget';
+        saveState();
+        document.getElementById('app-title-header').textContent = state.settings.appName;
+        document.title = `${state.settings.appName} — Mon budget tout doux`;
+      });
+      document.getElementById('setting-user-name').addEventListener('input', (e) => {
+        state.settings.userName = e.target.value.trim();
+        saveState();
+        document.getElementById('user-greeting-header').textContent = state.settings.userName
+          ? `Bonjour ${state.settings.userName} 🌿`
+          : 'Bienvenue dans votre verger';
+      });
+      document.getElementById('setting-month-label').addEventListener('input', (e) => {
+        state.settings.monthLabel = e.target.value.trim() || 'Budget du mois';
+        saveState();
+        document.getElementById('hero-month-label').textContent = state.settings.monthLabel;
+      });
+      document.querySelectorAll('[data-theme-choice]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.settings.theme = btn.dataset.themeChoice;
+          playSound('click');
+          saveState();
+          renderAll();
+          showToast('Thème appliqué avec douceur 🎨');
+        });
+      });
+
+      function toggleSound() {
+        state.settings.soundEnabled = !state.settings.soundEnabled;
+        saveState();
+        renderAll();
+        if (state.settings.soundEnabled) playSound('save');
+        showToast(state.settings.soundEnabled ? 'Effets sonores activés 🔔' : 'Effets sonores coupés 🔕');
+      }
+      document.getElementById('setting-sound-toggle').addEventListener('click', toggleSound);
+      document.getElementById('sound-quick-btn').addEventListener('click', toggleSound);
+      document.querySelectorAll('[data-test-sound]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const prev = state.settings.soundEnabled;
+          state.settings.soundEnabled = true;
+          playSound(btn.dataset.testSound);
+          state.settings.soundEnabled = prev;
+        });
+      });
+
+      /* ---------------- DELEGATED CLICKS ---------------- */
+      document.addEventListener('click', (e) => {
+        const catPlus = e.target.closest('[data-cat-plus]');
+        if (catPlus) { playSound('click'); openCategoryTxModal(catPlus.dataset.catPlus, 'expense'); return; }
+
+        const catMinus = e.target.closest('[data-cat-minus]');
+        if (catMinus) { playSound('click'); openCategoryTxModal(catMinus.dataset.catMinus, 'refund'); return; }
+
+        const editCat = e.target.closest('[data-edit-cat]');
+        if (editCat) { playSound('click'); openCategoryEditModal(editCat.dataset.editCat); return; }
+
+        const goalFeed = e.target.closest('[data-goal-feed]');
+        if (goalFeed) { playSound('click'); openGoalTransferModal(goalFeed.dataset.goalFeed, 'saving'); return; }
+
+        const goalWithdraw = e.target.closest('[data-goal-withdraw]');
+        if (goalWithdraw) { playSound('click'); openGoalTransferModal(goalWithdraw.dataset.goalWithdraw, 'saving_withdraw'); return; }
+
+        const editGoal = e.target.closest('[data-edit-goal]');
+        if (editGoal) { playSound('click'); openGoalEditModal(editGoal.dataset.editGoal); return; }
+
+        const delTx = e.target.closest('[data-del-tx]');
+        if (delTx) {
+          playSound('click');
+          const id = delTx.dataset.delTx;
+          state.transactions = state.transactions.filter(t => t.id !== id);
+          saveState();
+          renderAll();
+          showToast('Transaction supprimée, pomme recalculée.');
+          return;
+        }
+      });
+
+      /* ---------------- MODALS: SALARY ---------------- */
+      function openSalaryModal() {
+        const totals = computeTotals();
+        openModal(`
+          <div class="space-y-4">
+            <h3 class="font-display text-2xl font-bold flex items-center gap-2"><span>🍎</span> Modifier le salaire</h3>
+            <p class="text-sm" style="color: var(--text-muted);">Ajustez le montant de base de votre Grande Pomme (${getCurrency(state.settings.currency).code}).</p>
+            <form id="salary-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">Salaire mensuel disponible</label>
+                <input id="salary-input" type="number" step="any" min="0" required class="input-cozy text-lg font-bold tabular-nums" value="${state.salary}" />
+                <div class="text-xs mt-1.5" style="color: var(--text-soft);">Actuellement engagé : ${formatMoney(totals.totalSpent + totals.totalSavedFromSalary)}</div>
+              </div>
+              <div class="flex gap-2 justify-end pt-1">
+                <button type="button" id="cancel-salary" class="btn-cozy px-4 py-2 text-sm border" style="background: var(--bg-card-soft); border-color: var(--border);">Annuler</button>
+                <button type="submit" class="btn-cozy px-5 py-2 text-sm text-white" style="background: var(--accent);">Enregistrer</button>
+              </div>
+            </form>
+          </div>
+        `, (root) => {
+          root.querySelector('#cancel-salary').addEventListener('click', closeModal);
+          root.querySelector('#salary-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = parseFloat(root.querySelector('#salary-input').value);
+            if (!Number.isFinite(val) || val < 0) return;
+            state.salary = val;
+            saveState();
+            closeModal();
+            playSound('save');
+            renderAll();
+            showToast(`Salaire mis à jour : ${formatMoney(val)} ✨`, 'success');
+          });
+        });
+      }
+      document.getElementById('edit-salary-btn').addEventListener('click', () => { playSound('click'); openSalaryModal(); });
+      document.getElementById('big-apple-wrapper').addEventListener('click', () => { playSound('click'); openSalaryModal(); });
+      document.getElementById('big-apple-wrapper').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playSound('click'); openSalaryModal(); }
+      });
+
+      /* ---------------- MODALS: CATEGORY TX (+ / -) ---------------- */
+      function openCategoryTxModal(catId, mode) {
+        const totals = computeTotals();
+        const cat = state.categories.find(c => c.id === catId) || state.categories[0];
+        if (!cat) { openCategoryEditModal(null); return; }
+        const currentSpent = totals.catSpent[cat.id] || 0;
+        const isRefund = mode === 'refund';
+
+        openModal(`
+          <div class="space-y-4">
+            <h3 class="font-display text-xl font-bold flex items-center gap-2">
+              <span>${cat.emoji || '🥧'}</span>
+              <span>${isRefund ? 'Réduire / rembourser' : 'Ajouter une dépense'}</span>
+            </h3>
+            <form id="cat-tx-form" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Tarte (catégorie)</label>
+                <select id="ctx-cat" class="input-cozy">
+                  ${state.categories.map(c => `<option value="${c.id}" ${c.id === cat.id ? 'selected' : ''}>${escapeHtml(c.emoji + ' ' + c.name)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Montant (${getCurrency(state.settings.currency).symbol})</label>
+                <input id="ctx-amount" type="number" step="any" min="0.01" ${isRefund ? `max="${Math.max(0.01, currentSpent)}"` : ''} required class="input-cozy text-lg font-bold tabular-nums" placeholder="Ex. : 1500" />
+                ${isRefund ? `<div class="text-xs mt-1" style="color:var(--text-soft);">Maximum remboursable : ${formatMoney(currentSpent)}</div>` : ''}
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  ${suggestQuickAmounts().map(q => `<button type="button" data-quick-amt="${q}" class="btn-cozy px-2.5 py-1 text-xs border tabular-nums" style="background:var(--bg-card-soft); border-color:var(--border);">+${formatMoney(q)}</button>`).join('')}
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Note (facultatif)</label>
+                <input id="ctx-note" type="text" maxlength="60" class="input-cozy" placeholder="${isRefund ? 'Correction / remboursement' : 'Ex. : Boulangerie, ticket de bus...'}" />
+              </div>
+              <div class="flex gap-2 justify-end pt-1">
+                <button type="button" id="ctx-cancel" class="btn-cozy px-4 py-2 text-sm border" style="background: var(--bg-card-soft); border-color: var(--border);">Annuler</button>
+                <button type="submit" class="btn-cozy px-5 py-2 text-sm text-white" style="background: ${isRefund ? 'var(--leaf)' : 'var(--accent)'};">
+                  ${isRefund ? 'Rembourser' : 'Croquer cette dépense'}
+                </button>
+              </div>
+            </form>
+          </div>
+        `, (root) => {
+          root.querySelector('#ctx-cancel').addEventListener('click', closeModal);
+          root.querySelectorAll('[data-quick-amt]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const inp = root.querySelector('#ctx-amount');
+              const curVal = parseFloat(inp.value) || 0;
+              inp.value = +(curVal + parseFloat(btn.dataset.quickAmt)).toFixed(2);
+              playSound('click');
+            });
+          });
+          root.querySelector('#cat-tx-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const chosenId = root.querySelector('#ctx-cat').value;
+            let amt = parseFloat(root.querySelector('#ctx-amount').value);
+            if (!Number.isFinite(amt) || amt <= 0) return;
+            const latestTotals = computeTotals();
+            if (isRefund) {
+              const maxRef = latestTotals.catSpent[chosenId] || 0;
+              amt = Math.min(amt, maxRef);
+              if (amt <= 0) return;
+            }
+            const note = root.querySelector('#ctx-note').value.trim();
+            state.transactions.push({
+              id: uid('tx'),
+              type: isRefund ? 'refund' : 'expense',
+              targetId: chosenId,
+              amount: amt,
+              note: note || (isRefund ? 'Correction / remboursement' : ''),
+              date: new Date().toISOString()
+            });
+            saveState();
+            closeModal();
+
+            const afterTotals = computeTotals();
+            const targetCat = state.categories.find(c => c.id === chosenId);
+            const isNowOver = !isRefund && targetCat && targetCat.budget > 0 && (afterTotals.catSpent[chosenId] > targetCat.budget);
+            if (isNowOver) {
+              playSound('alert');
+              showToast(`⚠️ La tarte « ${targetCat.name} » dépasse son objectif.`, 'warn');
+            } else if (isRefund) {
+              playSound('refund');
+              showToast(`+${formatMoney(amt)} rendu à la Grande Pomme.`, 'success');
+            } else {
+              playSound('add');
+              showToast(`−${formatMoney(amt)} enregistré sur « ${targetCat.name} ».`);
+            }
+            renderAll({ poppedCatId: chosenId });
+            const wrapper = document.getElementById('big-apple-wrapper');
+            wrapper.classList.remove('animate-apple-pop');
+            void wrapper.offsetWidth;
+            wrapper.classList.add('animate-apple-pop');
+          });
+        });
+      }
+
+      function suggestQuickAmounts() {
+        const c = state.settings.currency;
+        if (['DZD', 'JPY', 'KRW', 'NGN', 'XOF', 'XAF', 'CLP'].includes(c)) return [500, 1000, 2500, 5000];
+        if (['IDR', 'VND', 'COP', 'LBP'].includes(c)) return [50000, 100000, 250000];
+        return [5, 10, 25, 50];
+      }
+
+      document.getElementById('quick-expense-btn').addEventListener('click', () => {
+        playSound('click');
+        openCategoryTxModal(state.categories[0]?.id, 'expense');
+      });
+      document.getElementById('tx-add-btn').addEventListener('click', () => {
+        playSound('click');
+        openCategoryTxModal(state.categories[0]?.id, 'expense');
+      });
+
+      /* ---------------- MODALS: CREATE/EDIT CATEGORY ---------------- */
+      function openCategoryEditModal(catId) {
+        const existing = catId ? state.categories.find(c => c.id === catId) : null;
+        let selectedEmoji = existing ? existing.emoji : '🥧';
+        let selectedColor = existing ? existing.color : PIE_COLORS[state.categories.length % PIE_COLORS.length];
+
+        openModal(`
+          <div class="space-y-4">
+            <h3 class="font-display text-xl font-bold flex items-center gap-2">
+              <span>${existing ? '✏️' : '🥧'}</span>
+              <span>${existing ? 'Modifier la tarte' : 'Nouvelle tarte aux pommes'}</span>
+            </h3>
+            <form id="cat-edit-form" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Nom de la catégorie</label>
+                <input id="ce-name" type="text" required maxlength="28" class="input-cozy" value="${existing ? escapeHtml(existing.name) : ''}" placeholder="Ex. : Cafés & Sorties" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Objectif budgétaire (${getCurrency(state.settings.currency).symbol})</label>
+                <input id="ce-budget" type="number" step="any" min="0" required class="input-cozy tabular-nums font-semibold" value="${existing ? existing.budget : ''}" placeholder="Ex. : 10000" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">Icône</label>
+                <div class="flex flex-wrap gap-1.5" id="ce-emojis">
+                  ${PIE_EMOJIS.map(em => `<button type="button" data-pick-emoji="${em}" class="btn-cozy w-9 h-9 rounded-xl border text-lg flex items-center justify-center" style="background: var(--bg-card-soft); border-color: ${em === selectedEmoji ? 'var(--accent)' : 'var(--border)'};">${em}</button>`).join('')}
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">Couleur de la garniture</label>
+                <div class="flex flex-wrap gap-2" id="ce-colors">
+                  ${PIE_COLORS.map(col => `<button type="button" data-pick-color="${col}" class="btn-cozy w-8 h-8 rounded-full border-2" style="background:${col}; border-color:${col === selectedColor ? 'var(--text-main)' : 'transparent'};"></button>`).join('')}
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2">
+                ${existing ? `<button type="button" id="ce-delete" class="btn-cozy px-3 py-2 text-xs font-semibold border" style="background: var(--accent-soft); border-color: var(--warning-border); color: var(--warning-text);">Supprimer</button>` : '<span></span>'}
+                <div class="flex gap-2">
+                  <button type="button" id="ce-cancel" class="btn-cozy px-4 py-2 text-sm border" style="background: var(--bg-card-soft); border-color: var(--border);">Annuler</button>
+                  <button type="submit" class="btn-cozy px-5 py-2 text-sm text-white" style="background: var(--accent);">Enregistrer</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        `, (root) => {
+          root.querySelector('#ce-cancel').addEventListener('click', closeModal);
+          root.querySelectorAll('[data-pick-emoji]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              selectedEmoji = btn.dataset.pickEmoji;
+              root.querySelectorAll('[data-pick-emoji]').forEach(b => b.style.borderColor = b === btn ? 'var(--accent)' : 'var(--border)');
+            });
+          });
+          root.querySelectorAll('[data-pick-color]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              selectedColor = btn.dataset.pickColor;
+              root.querySelectorAll('[data-pick-color]').forEach(b => b.style.borderColor = b === btn ? 'var(--text-main)' : 'transparent');
+            });
+          });
+          const delBtn = root.querySelector('#ce-delete');
+          if (delBtn) {
+            delBtn.addEventListener('click', () => {
+              state.categories = state.categories.filter(c => c.id !== existing.id);
+              saveState();
+              closeModal();
+              playSound('click');
+              renderAll();
+              showToast(`Tarte « ${existing.name} » retirée.`);
+            });
+          }
+          root.querySelector('#cat-edit-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = root.querySelector('#ce-name').value.trim();
+            const budget = parseFloat(root.querySelector('#ce-budget').value);
+            if (!name || !Number.isFinite(budget) || budget < 0) return;
+            if (existing) {
+              existing.name = name;
+              existing.budget = budget;
+              existing.emoji = selectedEmoji;
+              existing.color = selectedColor;
+            } else {
+              state.categories.push({ id: uid('cat'), name, emoji: selectedEmoji, color: selectedColor, budget });
+            }
+            saveState();
+            closeModal();
+            playSound('add');
+            renderAll();
+            showToast(existing ? 'Tarte mise à jour ✨' : `Nouvelle tarte « ${name} » créée !`, 'success');
+          });
+        });
+      }
+      document.getElementById('add-category-btn').addEventListener('click', () => { playSound('click'); openCategoryEditModal(null); });
+
+      /* ---------------- MODALS: GOAL TRANSFER (SAVING TREE) ---------------- */
+      function openGoalTransferModal(goalId, mode) {
+        const totals = computeTotals();
+        const goal = state.goals.find(g => g.id === goalId) || state.goals[0];
+        if (!goal) { openGoalEditModal(null); return; }
+        const isWithdraw = mode === 'saving_withdraw';
+        const availableSaved = totals.goalTotals[goal.id] || 0;
+
+        openModal(`
+          <div class="space-y-4">
+            <h3 class="font-display text-xl font-bold flex items-center gap-2">
+              <span>${goal.emoji || '🌳'}</span>
+              <span>${isWithdraw ? 'Retirer du pommier' : 'Alimenter un pommier'}</span>
+            </h3>
+            <p class="text-xs" style="color: var(--text-muted);">
+              ${isWithdraw
+                ? `Le montant sera restitué à votre Grande Pomme. Disponible sur cet arbre : ${formatMoney(availableSaved)}.`
+                : `Déduit automatiquement de votre salaire restant (${formatMoney(totals.remaining)} disponible).`}
+            </p>
+            <form id="goal-tx-form" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Pommier d'épargne</label>
+                <select id="gtx-goal" class="input-cozy">
+                  ${state.goals.map(g => `<option value="${g.id}" ${g.id === goal.id ? 'selected' : ''}>${escapeHtml((g.emoji || '🌳') + ' ' + g.name)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Montant (${getCurrency(state.settings.currency).symbol})</label>
+                <input id="gtx-amount" type="number" step="any" min="0.01" required class="input-cozy text-lg font-bold tabular-nums" placeholder="Ex. : 5000" />
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  ${suggestQuickAmounts().map(q => `<button type="button" data-gquick="${q}" class="btn-cozy px-2.5 py-1 text-xs border tabular-nums" style="background:var(--leaf-soft); border-color:var(--border); color:var(--leaf-dark);">+${formatMoney(q)}</button>`).join('')}
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Note (facultatif)</label>
+                <input id="gtx-note" type="text" maxlength="60" class="input-cozy" placeholder="${isWithdraw ? 'Transfert vers le budget courant' : 'Ex. : Prime, épargne mensuelle...'}" />
+              </div>
+              <div class="flex gap-2 justify-end pt-1">
+                <button type="button" id="gtx-cancel" class="btn-cozy px-4 py-2 text-sm border" style="background: var(--bg-card-soft); border-color: var(--border);">Annuler</button>
+                <button type="submit" class="btn-cozy px-5 py-2 text-sm text-white" style="background: ${isWithdraw ? 'var(--crust-dark)' : 'var(--leaf)'};">
+                  ${isWithdraw ? 'Retirer' : 'Faire mûrir 🍎'}
+                </button>
+              </div>
+            </form>
+          </div>
+        `, (root) => {
+          root.querySelector('#gtx-cancel').addEventListener('click', closeModal);
+          root.querySelectorAll('[data-gquick]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const inp = root.querySelector('#gtx-amount');
+              const curVal = parseFloat(inp.value) || 0;
+              inp.value = +(curVal + parseFloat(btn.dataset.gquick)).toFixed(2);
+              playSound('click');
+            });
+          });
+          root.querySelector('#goal-tx-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const chosenId = root.querySelector('#gtx-goal').value;
+            let amt = parseFloat(root.querySelector('#gtx-amount').value);
+            if (!Number.isFinite(amt) || amt <= 0) return;
+            if (isWithdraw) {
+              const maxOut = computeTotals().goalTotals[chosenId] || 0;
+              amt = Math.min(amt, maxOut);
+              if (amt <= 0) return;
+            }
+            const note = root.querySelector('#gtx-note').value.trim();
+            state.transactions.push({
+              id: uid('tx'),
+              type: isWithdraw ? 'saving_withdraw' : 'saving',
+              targetId: chosenId,
+              amount: amt,
+              note: note || (isWithdraw ? 'Retrait d\'épargne' : 'Versement vers le pommier'),
+              date: new Date().toISOString()
+            });
+            saveState();
+            closeModal();
+            renderAll({ poppedGoalId: chosenId });
+            if (isWithdraw) {
+              playSound('refund');
+              showToast(`+${formatMoney(amt)} repris vers votre Grande Pomme.`);
+            } else {
+              playSound('save');
+              const card = document.querySelector(`[data-goal-id="${chosenId}"]`);
+              if (card) {
+                const r = card.getBoundingClientRect();
+                launchSparkles(r.left + r.width / 2, r.top + r.height / 2, ['#e05252', '#7bc46b', '#f4c15d', '#a2dfa7']);
+              } else {
+                launchSparkles();
+              }
+              showToast(`Belle récolte ! +${formatMoney(amt)} épargné 🌳`, 'success');
+            }
+          });
+        });
+      }
+      document.getElementById('quick-saving-btn').addEventListener('click', () => {
+        playSound('click');
+        openGoalTransferModal(state.goals[0]?.id, 'saving');
+      });
+
+      /* ---------------- MODALS: CREATE/EDIT GOAL ---------------- */
+      function openGoalEditModal(goalId) {
+        const existing = goalId ? state.goals.find(g => g.id === goalId) : null;
+        let selectedEmoji = existing ? existing.emoji : '🌱';
+
+        openModal(`
+          <div class="space-y-4">
+            <h3 class="font-display text-xl font-bold flex items-center gap-2">
+              <span>${existing ? '✏️' : '🌳'}</span>
+              <span>${existing ? 'Modifier le pommier' : 'Planter un nouveau pommier'}</span>
+            </h3>
+            <form id="goal-edit-form" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Nom de l'objectif</label>
+                <input id="ge-name" type="text" required maxlength="28" class="input-cozy" value="${existing ? escapeHtml(existing.name) : ''}" placeholder="Ex. : Nouveau PC, Vacances..." />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Objectif cible (${getCurrency(state.settings.currency).symbol})</label>
+                <input id="ge-target" type="number" step="any" min="1" required class="input-cozy tabular-nums font-semibold" value="${existing ? existing.target : ''}" placeholder="Ex. : 50000" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Déjà épargné avant ce mois (optionnel)</label>
+                <input id="ge-base" type="number" step="any" min="0" class="input-cozy tabular-nums" value="${existing ? (existing.baseSaved || 0) : 0}" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">Icône</label>
+                <div class="flex flex-wrap gap-1.5">
+                  ${TREE_EMOJIS.map(em => `<button type="button" data-gp-emoji="${em}" class="btn-cozy w-9 h-9 rounded-xl border text-lg flex items-center justify-center" style="background: var(--bg-card-soft); border-color: ${em === selectedEmoji ? 'var(--leaf)' : 'var(--border)'};">${em}</button>`).join('')}
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2">
+                ${existing ? `<button type="button" id="ge-delete" class="btn-cozy px-3 py-2 text-xs font-semibold border" style="background: var(--accent-soft); border-color: var(--warning-border); color: var(--warning-text);">Supprimer</button>` : '<span></span>'}
+                <div class="flex gap-2">
+                  <button type="button" id="ge-cancel" class="btn-cozy px-4 py-2 text-sm border" style="background: var(--bg-card-soft); border-color: var(--border);">Annuler</button>
+                  <button type="submit" class="btn-cozy px-5 py-2 text-sm text-white" style="background: var(--leaf);">Planter</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        `, (root) => {
+          root.querySelector('#ge-cancel').addEventListener('click', closeModal);
+          root.querySelectorAll('[data-gp-emoji]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              selectedEmoji = btn.dataset.gpEmoji;
+              root.querySelectorAll('[data-gp-emoji]').forEach(b => b.style.borderColor = b === btn ? 'var(--leaf)' : 'var(--border)');
+            });
+          });
+          const delBtn = root.querySelector('#ge-delete');
+          if (delBtn) {
+            delBtn.addEventListener('click', () => {
+              state.goals = state.goals.filter(g => g.id !== existing.id);
+              saveState();
+              closeModal();
+              playSound('click');
+              renderAll();
+              showToast(`Pommier « ${existing.name} » retiré.`);
+            });
+          }
+          root.querySelector('#goal-edit-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = root.querySelector('#ge-name').value.trim();
+            const target = parseFloat(root.querySelector('#ge-target').value);
+            const baseSaved = Math.max(0, parseFloat(root.querySelector('#ge-base').value) || 0);
+            if (!name || !Number.isFinite(target) || target <= 0) return;
+            if (existing) {
+              existing.name = name;
+              existing.target = target;
+              existing.baseSaved = baseSaved;
+              existing.emoji = selectedEmoji;
+            } else {
+              state.goals.push({ id: uid('goal'), name, emoji: selectedEmoji, target, baseSaved });
+            }
+            saveState();
+            closeModal();
+            playSound('save');
+            renderAll();
+            showToast(existing ? 'Pommier mis à jour 🌳' : `Pommier « ${name} » planté !`, 'success');
+          });
+        });
+      }
+      document.getElementById('add-goal-btn').addEventListener('click', () => { playSound('click'); openGoalEditModal(null); });
+
+      /* ---------------- MODAL: CURRENCY PICKER ---------------- */
+      function openCurrencyModal() {
+        const current = getCurrency(state.settings.currency);
+        let convertAmounts = false;
+
+        openModal(`
+          <div class="space-y-4">
+            <h3 class="font-display text-xl font-bold flex items-center gap-2"><span>🌍</span> Choisir une devise</h3>
+            <input id="cur-search" type="search" class="input-cozy" placeholder="Rechercher : DZD, Euro, Dollar, MAD, ¥..." />
+            <label class="flex items-start gap-2.5 p-3 rounded-2xl border cursor-pointer text-xs" style="background: var(--bg-card-soft); border-color: var(--border);">
+              <input id="cur-convert-toggle" type="checkbox" class="mt-0.5 accent-emerald-600" />
+              <span>
+                <strong style="color: var(--text-main);">Conversion informative des montants</strong><br />
+                <span style="color: var(--text-muted);">Décochez pour conserver exactement vos valeurs numériques actuelles et changer uniquement la devise affichée. Taux indicatifs approximatifs.</span>
+              </span>
+            </label>
+            <div id="cur-list" class="max-h-64 overflow-y-auto divide-y rounded-2xl border" style="border-color: var(--border); background: var(--bg-card);"></div>
+          </div>
+        `, (root) => {
+          const listEl = root.querySelector('#cur-list');
+          const searchEl = root.querySelector('#cur-search');
+          const convEl = root.querySelector('#cur-convert-toggle');
+          convEl.addEventListener('change', () => { convertAmounts = convEl.checked; });
+
+          const renderList = (query) => {
+            const q = (query || '').trim().toLowerCase();
+            let items = CURRENCIES.filter(c =>
+              !q || c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || c.symbol.toLowerCase().includes(q)
+            );
+            if (!q) {
+              const fav = items.filter(c => POPULAR_CODES.includes(c.code));
+              fav.sort((a, b) => POPULAR_CODES.indexOf(a.code) - POPULAR_CODES.indexOf(b.code));
+              const rest = items.filter(c => !POPULAR_CODES.includes(c.code));
+              items = [...fav, ...rest];
+            }
+            if (items.length === 0) {
+              listEl.innerHTML = `<div class="p-4 text-center text-xs" style="color:var(--text-muted);">Aucune devise trouvée.</div>`;
+              return;
+            }
+            listEl.innerHTML = items.map(c => {
+              const isActive = c.code === current.code;
+              return `
+                <button type="button" data-pick-cur="${c.code}" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors" style="background: ${isActive ? 'var(--leaf-soft)' : 'transparent'};">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="text-lg">${c.flag}</span>
+                    <div class="min-w-0">
+                      <div class="text-sm font-semibold truncate">${escapeHtml(c.name)}</div>
+                      <div class="text-[11px]" style="color:var(--text-muted);">${c.code} • ${escapeHtml(c.symbol)}</div>
+                    </div>
+                  </div>
+                  ${isActive ? `<span class="text-xs font-bold" style="color:var(--leaf-dark);">Active</span>` : `<span class="text-xs" style="color:var(--text-soft);">Choisir</span>`}
+                </button>
+              `;
+            }).join('');
+          };
+
+          renderList('');
+          searchEl.addEventListener('input', () => renderList(searchEl.value));
+          listEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-pick-cur]');
+            if (!btn) return;
+            const nextCode = btn.dataset.pickCur;
+            if (nextCode === state.settings.currency) { closeModal(); return; }
+            const oldCur = getCurrency(state.settings.currency);
+            const newCur = getCurrency(nextCode);
+
+            if (convertAmounts && oldCur.rate > 0) {
+              const factor = newCur.rate / oldCur.rate;
+              const roundFn = (n) => newCur.decimals === 0 ? Math.round(n * factor) : Math.round(n * factor * 100) / 100;
+              state.salary = roundFn(state.salary);
+              state.categories.forEach(c => { c.budget = roundFn(c.budget); });
+              state.goals.forEach(g => { g.target = roundFn(g.target); g.baseSaved = roundFn(g.baseSaved || 0); });
+              state.transactions.forEach(t => { t.amount = roundFn(t.amount); });
+            }
+            state.settings.currency = nextCode;
+            saveState();
+            closeModal();
+            playSound('save');
+            renderAll();
+            showToast(
+              convertAmounts
+                ? `Devise passée en ${newCur.code} (conversion indicative appliquée).`
+                : `Devise passée en ${newCur.code} (valeurs numériques conservées).`,
+              'success'
+            );
+          });
+        });
+      }
+      document.getElementById('currency-quick-btn').addEventListener('click', () => { playSound('click'); openCurrencyModal(); });
+      document.getElementById('open-currency-modal-settings').addEventListener('click', () => { playSound('click'); openCurrencyModal(); });
+
+      /* ---------------- MODAL: GOOGLE AUTH & CLOUD SYNC ---------------- */
+      function openAuthModal() {
+        const isDemoCloud = state.auth.mode === 'demo_cloud';
+        openModal(`
+          <div class="space-y-4">
+            <h3 class="font-display text-xl font-bold flex items-center gap-2"><span>☁️</span> Connexion Google & cloud</h3>
+            <p class="text-sm" style="color: var(--text-muted);">
+              ${isDemoCloud
+                ? 'Vous êtes actuellement en session cloud simulée (stockée localement dans ce navigateur pour tester la synchro).'
+                : 'Votre budget est actuellement sauvegardé en <strong>mode invité local</strong>. Vous pouvez connecter un compte Google OAuth lors du déploiement ou tester dès maintenant la session cloud.'}
+            </p>
+            <div class="rounded-2xl p-3.5 text-xs space-y-1.5 border" style="background: var(--bg-card-soft); border-color: var(--border); color: var(--text-muted);">
+              <div class="font-semibold" style="color: var(--text-main);">🔒 Prêt pour le déploiement OAuth</div>
+              <div>Dans cet aperçu autonome sans serveur backend, l'appel direct OAuth Google n'est pas actif. Configurez votre <code>GOOGLE_CLIENT_ID</code> (Firebase Auth / Google Identity Services) pour synchroniser réellement vos données entre appareils.</div>
+            </div>
+            <form id="demo-auth-form" class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Prénom / nom du profil cloud (démo)</label>
+                <input id="auth-name-in" type="text" class="input-cozy" value="${escapeHtml(state.auth.name || state.settings.userName || '')}" placeholder="Ex. : Amine" required />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Adresse e-mail (démo)</label>
+                <input id="auth-email-in" type="email" class="input-cozy" value="${escapeHtml(state.auth.email || '')}" placeholder="vous@gmail.com" required />
+              </div>
+              <div class="flex flex-wrap justify-end gap-2 pt-1">
+                ${isDemoCloud ? `<button type="button" id="auth-modal-logout" class="btn-cozy px-3.5 py-2 text-sm border" style="background: var(--accent-soft); border-color: var(--warning-border); color: var(--warning-text);">Repasser en invité</button>` : ''}
+                <button type="button" id="auth-modal-cancel" class="btn-cozy px-4 py-2 text-sm border" style="background: var(--bg-card-soft); border-color: var(--border);">Fermer</button>
+                <button type="submit" class="btn-cozy px-4 py-2 text-sm text-white" style="background: #4285F4;">Activer la synchro démo</button>
+              </div>
+            </form>
+          </div>
+        `, (root) => {
+          root.querySelector('#auth-modal-cancel').addEventListener('click', closeModal);
+          const logout = root.querySelector('#auth-modal-logout');
+          if (logout) {
+            logout.addEventListener('click', () => {
+              state.auth.mode = 'guest';
+              saveState();
+              closeModal();
+              playSound('click');
+              renderAll();
+              showToast('Mode invité local activé.');
+            });
+          }
+          root.querySelector('#demo-auth-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = root.querySelector('#auth-name-in').value.trim();
+            const email = root.querySelector('#auth-email-in').value.trim();
+            state.auth.mode = 'demo_cloud';
+            state.auth.name = name;
+            state.auth.email = email;
+            if (!state.settings.userName) state.settings.userName = name;
+            saveState('Synchronisé (démo cloud) à l\'instant');
+            closeModal();
+            playSound('save');
+            renderAll();
+            showToast(`Bienvenue ${name} ! Synchronisation démo active ☁️`, 'success');
+          });
+        });
+      }
+      document.getElementById('auth-quick-btn').addEventListener('click', () => { playSound('click'); openAuthModal(); });
+      document.getElementById('google-connect-btn').addEventListener('click', () => { playSound('click'); openAuthModal(); });
+      document.getElementById('google-logout-btn').addEventListener('click', () => {
+        state.auth.mode = 'guest';
+        saveState();
+        playSound('click');
+        renderAll();
+        showToast('Déconnecté — retour au mode invité local.');
+      });
+
+      /* ---------------- EXPORT / IMPORT JSON / RESET ---------------- */
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        playSound('click');
+        const payload = JSON.stringify({
+          app: 'PommeBudget',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          data: state
+        }, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const safeName = (state.settings.appName || 'pommebudget').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        a.download = `${safeName}-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Sauvegarde JSON téléchargée ⬇️', 'success');
+      });
+
+      document.getElementById('import-json-input').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const raw = JSON.parse(reader.result);
+            const candidate = raw && raw.data ? raw.data : raw;
+            if (!candidate || typeof candidate !== 'object' || !Array.isArray(candidate.categories) || !Array.isArray(candidate.goals) || !Array.isArray(candidate.transactions)) {
+              throw new Error('Format invalide');
+            }
+            const def = createDefaultState();
+            openModal(`
+              <div class="space-y-4">
+                <h3 class="font-display text-xl font-bold flex items-center gap-2"><span>⬆️</span> Confirmer l'import JSON</h3>
+                <p class="text-sm" style="color: var(--text-muted);">
+                  Fichier valide détecté : <strong>${candidate.categories.length}</strong> tartes, <strong>${candidate.goals.length}</strong> pommiers, <strong>${candidate.transactions.length}</strong> transactions. Remplacer vos données actuelles ?
+                </p>
+                <div class="flex justify-end gap-2">
+                  <button type="button" id="imp-cancel" class="btn-cozy px-4 py-2 text-sm border" style="background: var(--bg-card-soft); border-color: var(--border);">Annuler</button>
+                  <button type="button" id="imp-ok" class="btn-cozy px-4 py-2 text-sm text-white" style="background: var(--leaf);">Importer</button>
+                </div>
+              </div>
+            `, (root) => {
+              root.querySelector('#imp-cancel').addEventListener('click', closeModal);
+              root.querySelector('#imp-ok').addEventListener('click', () => {
+                state = {
+                  settings: { ...def.settings, ...(candidate.settings || {}) },
+                  auth: { ...def.auth, ...(candidate.auth || {}) },
+                  salary: Number.isFinite(Number(candidate.salary)) ? Math.max(0, Number(candidate.salary)) : def.salary,
+                  categories: candidate.categories,
+                  goals: candidate.goals,
+                  transactions: candidate.transactions
+                };
+                saveState();
+                closeModal();
+                playSound('save');
+                renderAll();
+                showToast('Données importées avec succès ✨', 'success');
+              });
+            });
+          } catch (err) {
+            playSound('alert');
+            showToast('Impossible de lire ce fichier JSON (schéma invalide).', 'warn');
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('reset-demo-btn').addEventListener('click', () => {
+        playSound('click');
+        openModal(`
+          <div class="space-y-4">
+            <h3 class="font-display text-xl font-bold flex items-center gap-2"><span>🔄</span> Réinitialiser le verger ?</h3>
+            <p class="text-sm" style="color: var(--text-muted);">Cela restaurera les exemples de départ (salaire, tartes, pommiers et transactions). Pensez à exporter votre JSON avant si besoin.</p>
+            <div class="flex justify-end gap-2">
+              <button type="button" id="rst-cancel" class="btn-cozy px-4 py-2 text-sm border" style="background: var(--bg-card-soft); border-color: var(--border);">Annuler</button>
+              <button type="button" id="rst-ok" class="btn-cozy px-4 py-2 text-sm text-white" style="background: var(--accent);">Réinitialiser</button>
+            </div>
+          </div>
+        `, (root) => {
+          root.querySelector('#rst-cancel').addEventListener('click', closeModal);
+          root.querySelector('#rst-ok').addEventListener('click', () => {
+            state = createDefaultState();
+            lastAlertedOver.clear();
+            saveState();
+            closeModal();
+            playSound('refund');
+            renderAll();
+            showToast('Verger remis à neuf 🌱', 'success');
+          });
+        });
+      });
+
+      function escapeHtml(str) {
+        return String(str ?? '').replace(/[&<>"']/g, s => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[s]);
+      }
+
+      /* ---------------- INIT ---------------- */
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
